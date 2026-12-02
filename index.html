@@ -1,0 +1,3617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="theme-color" content="#121016">
+    <title>Corrida Lucro</title>
+    <style>
+      :root {
+        --bg: #121016;
+        --card: #1c1822;
+        --card2: #241f2c;
+        --borda: #2d2738;
+        --roxo: #7b3fd4;
+        --amarelo: #ffd60a;
+        --verde: #1f8a3b;
+        --verde-t: #4ade80;
+        --vermelho: #c62828;
+        --vermelho-t: #ff5a5a;
+        --laranja: #f5a524;
+        --txt: #f2f0f5;
+        --sub: #8d8796;
+        --uber: #e8e8e8;
+        --n99: #ffd60a;
+        --indrive: #b6f24a;
+        --part: #a678f0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none
+      }
+
+      input,
+      select,
+      textarea {
+        font-family: inherit
+      }
+
+      .hide {
+        display: none !important
+      }
+
+      .ico {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0
+      }
+
+      .ico.sm {
+        width: 16px;
+        height: 16px
+      }
+
+      .ico.fill {
+        fill: currentColor;
+        stroke: none
+      }
+
+      /* ---------- LOGIN ---------- */
+      #telaLogin {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px
+      }
+
+      .loginBox {
+        width: 100%;
+        max-width: 380px;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 30px 22px
+      }
+
+      .marca {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 26px
+      }
+
+      .marca .sq {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--amarelo);
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 18px;
+        letter-spacing: -.5px
+      }
+
+      .marca h1 {
+        font-size: 21px;
+        letter-spacing: .3px
+      }
+
+      .marca p {
+        color: var(--sub);
+        font-size: 13px;
+        margin-top: 2px
+      }
+
+      .abas {
+        display: flex;
+        background: var(--card2);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 18px
+      }
+
+      .abas button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 9px;
+        background: none;
+        color: var(--sub);
+        font-weight: 600;
+        font-size: 15px
+      }
+
+      .abas button.on {
+        background: var(--amarelo);
+        color: #111
+      }
+
+      .campo {
+        margin-bottom: 12px
+      }
+
+      .campo label {
+        display: block;
+        font-size: 13px;
+        color: var(--sub);
+        margin-bottom: 5px
+      }
+
+      .campo input,
+      .campo textarea {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 12px;
+        border: 1px solid #3a3344;
+        background: var(--card2);
+        color: var(--txt);
+        font-size: 16px;
+        outline: none
+      }
+
+      .campo input:focus {
+        border-color: var(--amarelo)
+      }
+
+      .btnAmarelo {
+        width: 100%;
+        padding: 15px;
+        border-radius: 14px;
+        background: var(--amarelo);
+        color: #111;
+        font-weight: 800;
+        font-size: 16px;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px
+      }
+
+      .btnAmarelo:active {
+        transform: scale(.98)
+      }
+
+      .btnAmarelo:disabled {
+        opacity: .6
+      }
+
+      .msg {
+        min-height: 20px;
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center
+      }
+
+      .msg.erro {
+        color: var(--vermelho-t)
+      }
+
+      .msg.ok {
+        color: var(--verde-t)
+      }
+
+      .link {
+        background: none;
+        color: var(--sub);
+        font-size: 13px;
+        text-decoration: underline;
+        display: block;
+        margin: 12px auto 0
+      }
+
+      /* ---------- APP ---------- */
+      #app {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 12px 14px 40px
+      }
+
+      .topo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0 14px
+      }
+
+      .icBtn {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        color: var(--txt);
+        display: flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .icBtn.am {
+        color: var(--amarelo)
+      }
+
+      .ola {
+        flex: 1;
+        min-width: 0;
+        margin-left: 4px
+      }
+
+      .ola b {
+        display: block;
+        font-size: 15px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+      }
+
+      .ola small {
+        color: var(--sub);
+        font-size: 12px
+      }
+
+      .btnFolga {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid #8a6a1c;
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px
+      }
+
+      .btnFolga.ativa {
+        background: var(--vermelho);
+        border-color: #ff8a8a
+      }
+
+      .alertas {
+        margin-bottom: 12px
+      }
+
+      .alerta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #3a2c12;
+        border: 1px solid #8a6a1c;
+        color: #ffd98a;
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 14px;
+        margin-bottom: 6px;
+        cursor: pointer
+      }
+
+      .alerta span {
+        flex: 1
+      }
+
+      .alerta.vencido {
+        background: #3a1416;
+        border-color: #8b2a2a;
+        color: #ffb3b3
+      }
+
+      .cal {
+        background: var(--card);
+        border: 2px solid var(--roxo);
+        border-radius: 22px;
+        padding: 16px 10px 14px
+      }
+
+      .calHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px 14px
+      }
+
+      .calHead h2 {
+        font-size: 19px;
+        font-weight: 700
+      }
+
+      .calHead button {
+        background: none;
+        color: var(--amarelo);
+        padding: 4px;
+        display: flex
+      }
+
+      .calHead .ico {
+        width: 26px;
+        height: 26px;
+        stroke-width: 2.5
+      }
+
+      .semana,
+      .dias {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center
+      }
+
+      .semana div {
+        color: var(--sub);
+        font-size: 13px;
+        padding-bottom: 8px
+      }
+
+      .dia {
+        position: relative;
+        height: 74px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 6px;
+        cursor: pointer
+      }
+
+      .dia .n {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 50%
+      }
+
+      .dia.folga .n {
+        background: #5a1e24;
+        border: 3px solid #e05555
+      }
+
+      .dia.sel .n {
+        background: var(--amarelo);
+        color: #111;
+        font-weight: 800
+      }
+
+      .dia.hoje:not(.sel) .n {
+        outline: 2px dashed var(--amarelo);
+        outline-offset: -2px
+      }
+
+      .tag {
+        position: absolute;
+        top: 44px;
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #fff
+      }
+
+      .tag.pos {
+        background: var(--verde)
+      }
+
+      .tag.neg {
+        background: var(--vermelho)
+      }
+
+      .tag.fol {
+        background: var(--vermelho);
+        font-size: 10px
+      }
+
+      .tag.and {
+        background: #8a6a1c
+      }
+
+      .resumoMes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px
+      }
+
+      .resumoMes div {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid var(--borda)
+      }
+
+      .resumoMes small {
+        display: block;
+        color: var(--sub);
+        font-size: 11px
+      }
+
+      .resumoMes b {
+        font-size: 15px
+      }
+
+      .acoes {
+        display: flex;
+        gap: 8px;
+        margin: 14px 0
+      }
+
+      .btnLancar {
+        flex: 1;
+        padding: 17px;
+        border-radius: 16px;
+        background: var(--amarelo);
+        color: #111;
+        font-weight: 800;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px
+      }
+
+      .btnEncerrar {
+        padding: 0 16px;
+        border-radius: 16px;
+        background: #3a1416;
+        border: 1px solid #8b2a2a;
+        color: var(--vermelho-t);
+        font-weight: 800;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px
+      }
+
+      .op {
+        background: var(--card);
+        border: 2px solid #3b2a5c;
+        border-radius: 20px;
+        padding: 18px
+      }
+
+      .opHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        gap: 8px
+      }
+
+      .opHead h3 {
+        color: var(--amarelo);
+        font-size: 18px
+      }
+
+      .status {
+        padding: 7px 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 2px solid #8a6a1c;
+        background: #3a2c12;
+        color: var(--laranja);
+        white-space: nowrap
+      }
+
+      .status.fin {
+        border-color: #1f6b35;
+        background: #11331c;
+        color: var(--verde-t)
+      }
+
+      .status.fol {
+        border-color: #8b2a2a;
+        background: #3a1416;
+        color: var(--vermelho-t)
+      }
+
+      .status.vaz {
+        border-color: #444;
+        background: #222;
+        color: var(--sub)
+      }
+
+      .jornada {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--card2);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #d6d2dc
+      }
+
+      .jornada .ico {
+        color: var(--amarelo)
+      }
+
+      .jornada span {
+        flex: 1
+      }
+
+      .linha {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        font-size: 16px;
+        color: #d6d2dc;
+        gap: 10px
+      }
+
+      .linha b {
+        font-weight: 700;
+        white-space: nowrap
+      }
+
+      .sublinha {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0 3px 14px;
+        font-size: 14px;
+        color: var(--sub)
+      }
+
+      .sublinha i {
+        font-style: normal;
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px
+      }
+
+      .linha.sep {
+        border-top: 1px solid #3a3344;
+        margin-top: 8px;
+        padding-top: 12px;
+        color: var(--sub)
+      }
+
+      .final {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 10px
+      }
+
+      .final span {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--sub);
+        letter-spacing: .5px
+      }
+
+      .final b {
+        font-size: 28px;
+        font-weight: 900
+      }
+
+      .verde {
+        color: var(--verde-t)
+      }
+
+      .vermelho {
+        color: var(--vermelho-t)
+      }
+
+      .laranja {
+        color: var(--laranja)
+      }
+
+      /* manutenção na tela inicial */
+      .cardMan {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 16px;
+        margin-top: 12px
+      }
+
+      .cardTit {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 16px
+      }
+
+      .cardTit .ico {
+        color: var(--amarelo)
+      }
+
+      .cardTit button {
+        margin-left: auto;
+        background: none;
+        color: var(--amarelo);
+        font-size: 13px;
+        font-weight: 700
+      }
+
+      .barraItem {
+        margin-bottom: 12px
+      }
+
+      .barraItem .top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 6px;
+        gap: 8px
+      }
+
+      .barraItem .top span:last-child {
+        color: var(--sub);
+        white-space: nowrap
+      }
+
+      .barra {
+        height: 9px;
+        border-radius: 9px;
+        background: #2d2738;
+        overflow: hidden
+      }
+
+      .barra div {
+        height: 100%;
+        border-radius: 9px;
+        background: var(--verde-t)
+      }
+
+      .barra.perto div {
+        background: var(--laranja)
+      }
+
+      .barra.vencido div {
+        background: var(--vermelho-t)
+      }
+
+      .barraItem small {
+        display: block;
+        color: var(--sub);
+        font-size: 12px;
+        margin-top: 5px
+      }
+
+      /* ---------- TELAS SECUNDÁRIAS ---------- */
+      .relTopo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0 14px
+      }
+
+      .relTopo h2 {
+        flex: 1;
+        font-size: 20px
+      }
+
+      .mesNav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--card);
+        border: 2px solid var(--roxo);
+        border-radius: 16px;
+        padding: 10px 12px;
+        margin-bottom: 12px
+      }
+
+      .mesNav button {
+        background: none;
+        color: var(--amarelo);
+        display: flex
+      }
+
+      .mesNav .ico {
+        width: 24px;
+        height: 24px;
+        stroke-width: 2.5
+      }
+
+      .mesNav b {
+        font-size: 17px
+      }
+
+      .kpis {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 12px
+      }
+
+      .kpis div {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 12px
+      }
+
+      .kpis small {
+        display: block;
+        color: var(--sub);
+        font-size: 12px;
+        margin-bottom: 3px
+      }
+
+      .kpis b {
+        font-size: 18px
+      }
+
+      .bloco {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 18px;
+        padding: 16px;
+        margin-bottom: 12px
+      }
+
+      .bloco h4 {
+        font-size: 16px;
+        margin-bottom: 4px
+      }
+
+      .bloco p.info {
+        margin: 0 0 10px
+      }
+
+      .graf {
+        position: relative;
+        height: 230px
+      }
+
+      .ranking {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14px
+      }
+
+      .ranking th {
+        color: var(--sub);
+        font-weight: 600;
+        text-align: right;
+        padding: 6px 4px;
+        font-size: 12px
+      }
+
+      .ranking th:first-child,
+      .ranking td:first-child {
+        text-align: left
+      }
+
+      .ranking td {
+        padding: 8px 4px;
+        text-align: right;
+        border-top: 1px solid var(--borda)
+      }
+
+      .ranking td i {
+        font-style: normal;
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 7px
+      }
+
+      .destaque {
+        background: #1a2a1f;
+        border: 1px solid #1f6b35;
+        color: #b9f5c9;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 14px;
+        margin-top: 10px;
+        line-height: 1.45
+      }
+
+      .exportar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px
+      }
+
+      .exportar button {
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--card2);
+        color: var(--txt);
+        border: 1px solid #3a3344
+      }
+
+      /* ---------- ASSISTENTE ---------- */
+      .seletorIA {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 12px
+      }
+
+      .seletorIA label {
+        display: block;
+        font-size: 12px;
+        color: var(--sub);
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-weight: 700;
+        margin-bottom: 8px
+      }
+
+      .selLinha {
+        display: flex;
+        gap: 8px
+      }
+
+      .selLinha select {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #3a3344;
+        background: var(--card2);
+        color: var(--txt);
+        font-size: 15px;
+        outline: none
+      }
+
+      .seletorIA small {
+        display: block;
+        color: var(--sub);
+        font-size: 12px;
+        margin-top: 8px;
+        line-height: 1.4
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin-bottom: 12px;
+        scrollbar-width: none
+      }
+
+      .chips button {
+        white-space: nowrap;
+        padding: 9px 13px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid #3a3344;
+        color: #d6d2dc;
+        font-size: 13px
+      }
+
+      .chat {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 90px
+      }
+
+      .bolha {
+        max-width: 92%;
+        padding: 12px 14px;
+        border-radius: 16px;
+        font-size: 15px;
+        line-height: 1.5
+      }
+
+      .bolha.eu {
+        align-self: flex-end;
+        background: #3b2a5c;
+        border-bottom-right-radius: 4px
+      }
+
+      .bolha.ia {
+        align-self: flex-start;
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-bottom-left-radius: 4px
+      }
+
+      .bolha.ia h4 {
+        color: var(--amarelo);
+        font-size: 15px;
+        margin: 10px 0 4px
+      }
+
+      .bolha.ia h4:first-child {
+        margin-top: 0
+      }
+
+      .bolha.ia ul {
+        padding-left: 18px;
+        margin: 4px 0
+      }
+
+      .bolha.ia li {
+        margin: 3px 0
+      }
+
+      .bolha.ia p {
+        margin: 4px 0
+      }
+
+      .bolha.erro {
+        border-color: #8b2a2a;
+        color: #ffb3b3
+      }
+
+      .digitando {
+        color: var(--sub);
+        font-size: 14px;
+        align-self: flex-start;
+        padding: 8px 4px
+      }
+
+      .caixaChat {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, var(--bg) 30%);
+        padding: 20px 14px 14px
+      }
+
+      .caixaChat .in {
+        max-width: 520px;
+        margin: 0 auto;
+        display: flex;
+        gap: 8px
+      }
+
+      .caixaChat input {
+        flex: 1;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid #3a3344;
+        background: var(--card);
+        color: var(--txt);
+        font-size: 15px;
+        outline: none
+      }
+
+      .caixaChat button {
+        width: 52px;
+        border-radius: 14px;
+        background: var(--amarelo);
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      /* ---------- MODAL ---------- */
+      .modalFundo {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .7);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 50
+      }
+
+      .modal {
+        background: var(--card);
+        width: 100%;
+        max-width: 520px;
+        border-radius: 24px 24px 0 0;
+        padding: 22px 18px 28px;
+        border-top: 3px solid var(--roxo);
+        max-height: 92vh;
+        overflow-y: auto
+      }
+
+      .modal h3 {
+        margin-bottom: 16px;
+        font-size: 19px
+      }
+
+      .modal h5 {
+        font-size: 12px;
+        color: var(--sub);
+        margin: 14px 0 8px;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-weight: 700
+      }
+
+      .dupla {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px
+      }
+
+      .appCampo label {
+        display: flex;
+        align-items: center;
+        gap: 7px
+      }
+
+      .appCampo label i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%
+      }
+
+      .totalApps {
+        display: flex;
+        justify-content: space-between;
+        background: var(--card2);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 4px;
+        font-weight: 700
+      }
+
+      .comAgora {
+        display: flex;
+        gap: 6px
+      }
+
+      .comAgora input {
+        flex: 1;
+        min-width: 0
+      }
+
+      .comAgora button {
+        padding: 0 12px;
+        border-radius: 12px;
+        background: #2d2738;
+        color: var(--amarelo);
+        font-weight: 700;
+        font-size: 13px
+      }
+
+      .sufixo {
+        position: relative
+      }
+
+      .sufixo input {
+        padding-right: 48px
+      }
+
+      .sufixo span {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--sub);
+        font-weight: 700
+      }
+
+      .previa {
+        font-size: 13px;
+        color: var(--verde-t);
+        margin-top: 6px;
+        min-height: 16px
+      }
+
+      .btnCinza {
+        width: 100%;
+        padding: 13px;
+        border-radius: 14px;
+        background: #2d2738;
+        color: #ddd;
+        font-weight: 700;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px
+      }
+
+      .chk {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 0 4px;
+        color: #ddd;
+        font-size: 15px
+      }
+
+      .chk input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--amarelo)
+      }
+
+      .custoItem {
+        display: grid;
+        grid-template-columns: 1fr 110px 42px;
+        gap: 8px;
+        margin-bottom: 8px
+      }
+
+      .custoItem input {
+        padding: 11px;
+        border-radius: 10px;
+        border: 1px solid #3a3344;
+        background: var(--card2);
+        color: var(--txt);
+        font-size: 15px;
+        width: 100%
+      }
+
+      .custoItem button {
+        background: #3a1416;
+        color: var(--vermelho-t);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .info {
+        font-size: 13px;
+        color: var(--sub);
+        margin: 8px 0 12px;
+        line-height: 1.45
+      }
+
+      .menuLista button.mi {
+        width: 100%;
+        text-align: left;
+        padding: 15px;
+        border-radius: 12px;
+        background: var(--card2);
+        color: var(--txt);
+        font-size: 16px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px
+      }
+
+      .menuLista button.mi .ico {
+        color: var(--amarelo)
+      }
+
+      .manItem {
+        background: var(--card2);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 12px
+      }
+
+      .manItem .nome {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #3a3344;
+        background: var(--card);
+        color: var(--txt);
+        font-size: 15px;
+        font-weight: 700
+      }
+
+      .manItem .lin {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px
+      }
+
+      .manItem .lin input {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #3a3344;
+        background: var(--card);
+        color: var(--txt);
+        font-size: 14px;
+        width: 100%
+      }
+
+      .manItem small.lb {
+        color: var(--sub);
+        font-size: 11px;
+        display: block;
+        margin-bottom: 4px
+      }
+
+      .manItem .rod {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px
+      }
+
+      .manItem .rod button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px
+      }
+
+      .bFeito {
+        background: #11331c;
+        color: var(--verde-t)
+      }
+
+      .bDel {
+        background: #3a1416;
+        color: var(--vermelho-t);
+        flex: 0 0 46px !important
+      }
+
+      .manItem .barraItem {
+        margin: 12px 0 0
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2a2238;
+        border: 1px solid var(--roxo);
+        padding: 12px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        z-index: 99;
+        white-space: nowrap
+      }
+
+      .carregando {
+        text-align: center;
+        padding: 60px;
+        color: var(--sub)
+      }
+
+      /* ---------- IMPRESSÃO / PDF ---------- */
+      #printArea {
+        display: none
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #000
+        }
+
+        body>*:not(#printArea) {
+          display: none !important
+        }
+
+        #printArea {
+          display: block;
+          font-family: Arial, sans-serif;
+          font-size: 10px;
+          color: #000;
+          padding: 6px
+        }
+
+        #printArea h1 {
+          font-size: 17px;
+          margin-bottom: 4px
+        }
+
+        #printArea h2 {
+          font-size: 13px;
+          margin: 14px 0 6px
+        }
+
+        #printArea table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 6px
+        }
+
+        #printArea th,
+        #printArea td {
+          border: 1px solid #999;
+          padding: 3px 4px;
+          text-align: right
+        }
+
+        #printArea th {
+          background: #eee
+        }
+
+        #printArea td:first-child,
+        #printArea th:first-child,
+        #printArea td:nth-child(2) {
+          text-align: left
+        }
+
+        #printArea tr.tot td {
+          font-weight: bold;
+          background: #f6f6f6
+        }
+
+        #printArea .neg {
+          color: #b00000
+        }
+
+        @page {
+          size: A4 landscape;
+          margin: 9mm
+        }
+      }
+    </style>
+    <script type="text/javascript" src="./index.js" defer=""></script>
+    <link rel="stylesheet" href="./index.css">
+  </head>
+
+  <body>
+
+    <!-- ================= LOGIN / CADASTRO ================= -->
+    <section id="telaLogin" class="hide">
+      <div class="loginBox">
+        <div class="marca">
+          <div class="sq">CL</div>
+          <div>
+            <h1>Corrida Lucro</h1>
+            <p>Controle financeiro do motorista</p>
+          </div>
+        </div>
+        <div class="abas">
+          <button id="abaEntrar" class="on">Entrar</button>
+          <button id="abaCadastrar">Cadastrar</button>
+        </div>
+        <form id="formAuth">
+          <div class="campo hide" id="campoNome"><label>Seu nome</label><input id="nome" type="text" placeholder="Ex.: Luiz"></div>
+          <div class="campo"><label>E-mail</label><input id="email" type="email" placeholder="seu@email.com" required="" autocomplete="email"></div>
+          <div class="campo"><label>Senha</label><input id="senha" type="password" placeholder="mínimo 6 caracteres" required="" minlength="6" autocomplete="current-password"></div>
+          <div class="campo hide" id="campoSenha2"><label>Confirmar senha</label><input id="senha2" type="password" placeholder="repita a senha"></div>
+          <button class="btnAmarelo" id="btnAuth" type="submit">Entrar</button>
+        </form>
+        <button class="link" id="btnEsqueci">Esqueci minha senha</button>
+        <div class="msg" id="msgAuth"></div>
+      </div>
+    </section>
+
+    <!-- ================= APP ================= -->
+    <section id="app" class="hide">
+
+      <!-- ===== TELA INICIAL ===== -->
+      <div id="vInicio">
+        <div class="topo">
+          <button class="icBtn am" id="btnMenu" data-ic="menu" title="Menu"></button>
+          <div class="ola"><b id="ola"></b><small id="relogio"></small></div>
+          <button class="icBtn" id="btnAbrirRel" data-ic="chart" title="Relatórios"></button>
+          <button class="icBtn" id="btnAbrirIA" data-ic="chat" title="Assistente"></button>
+          <button class="btnFolga" id="btnFolga" data-ic="coffee"><span>Folga</span></button>
+        </div>
+
+        <div class="alertas" id="alertas"></div>
+
+        <div class="cal">
+          <div class="calHead">
+            <button id="mesAnt" data-ic="left"></button>
+            <h2 id="tituloMes"></h2>
+            <button id="mesProx" data-ic="right"></button>
+          </div>
+          <div class="semana">
+            <div>seg.</div>
+            <div>ter.</div>
+            <div>qua.</div>
+            <div>qui.</div>
+            <div>sex.</div>
+            <div>sáb.</div>
+            <div>dom.</div>
+          </div>
+          <div class="dias" id="dias"></div>
+        </div>
+
+        <div class="resumoMes">
+          <div><small>Bruto do mês</small><b id="rmBruto">R$ 0</b></div>
+          <div><small>Lucro do mês</small><b id="rmLucro">R$ 0</b></div>
+          <div><small>Horas no mês</small><b id="rmHoras">0h00</b></div>
+        </div>
+
+        <div class="acoes">
+          <button class="btnLancar" id="btnLancar" data-ic="play"><span id="txtLancar">Iniciar Diária</span></button>
+          <button class="btnEncerrar hide" id="btnEncerrar" data-ic="stop">Encerrar</button>
+        </div>
+
+        <div class="op">
+          <div class="opHead">
+            <h3 id="opTitulo">Operação</h3>
+            <div class="status vaz" id="opStatus">Sem lançamento</div>
+          </div>
+          <div class="jornada" data-ic="clock"><span id="vJornada">Jornada não iniciada</span><b id="vPorHora"></b></div>
+          <div class="linha"><span>Faturamento Bruto</span><b class="verde" id="vBruto">R$ 0,00</b></div>
+          <div id="vApps"></div>
+          <div class="linha"><span>Combustível / Abastecimento / Recarga</span><b class="laranja" id="vComb">-R$ 0,00</b></div>
+          <div class="linha"><span>Alimentação na Rua</span><b class="laranja" id="vAlim">-R$ 0,00</b></div>
+          <div class="linha"><span>Outras Despesas do Dia</span><b class="vermelho" id="vOutras">-R$ 0,00</b></div>
+          <div class="linha"><span>Custo Fixo Rateado/Dia</span><b class="vermelho" id="vFixo">-R$ 0,00</b></div>
+          <div class="linha sep"><span>Ponto de Equilíbrio (0 a 0)</span><b id="vEquil">R$ 0,00</b></div>
+          <div class="final"><span>LUCRO FINAL:</span><b id="vLucro">R$ 0,00</b></div>
+        </div>
+
+        <div class="cardMan">
+          <div class="cardTit" data-ic="wrench"><span>Manutenção</span><button id="btnManHome">Gerenciar</button></div>
+          <div id="manHome"></div>
+        </div>
+      </div>
+
+      <!-- ===== RELATÓRIOS ===== -->
+      <div id="vRel" class="hide">
+        <div class="relTopo">
+          <button class="icBtn am voltar" data-ic="back"></button>
+          <h2>Relatórios</h2>
+        </div>
+        <div class="mesNav">
+          <button id="relAnt" data-ic="left"></button><b id="relMes"></b><button id="relProx" data-ic="right"></button>
+        </div>
+
+        <div class="kpis">
+          <div><small>Faturamento bruto</small><b class="verde" id="kBruto">R$ 0</b></div>
+          <div><small>Lucro final</small><b id="kLucro">R$ 0</b></div>
+          <div><small>Horas trabalhadas</small><b id="kHoras">0h00</b></div>
+          <div><small>Ganho bruto por hora</small><b id="kHora">—</b></div>
+          <div><small>Lucro médio por dia</small><b id="kMedia">—</b></div>
+          <div><small>Ganho bruto por km</small><b id="kKm">—</b></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Faturamento por aplicativo</h4>
+          <p class="info">Participação de cada app no mês</p>
+          <div class="graf" style="height:210px"><canvas id="gApps"></canvas></div>
+          <table class="ranking" id="tabApps"></table>
+          <div id="melhorApp"></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Horas trabalhadas por dia</h4>
+          <p class="info">Barras = horas · linha = ganho bruto por hora</p>
+          <div class="graf"><canvas id="gHoras"></canvas></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Lucro por dia</h4>
+          <p class="info">Verde = lucro · vermelho = prejuízo</p>
+          <div class="graf"><canvas id="gDias"></canvas></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Lucro médio por dia da semana</h4>
+          <p class="info">Todo o histórico · entre parênteses, quantos dias entraram na média</p>
+          <div class="graf"><canvas id="gSemana"></canvas></div>
+          <div id="melhorDia"></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Comparação entre meses</h4>
+          <p class="info">Últimos 6 meses até o mês escolhido</p>
+          <div class="graf"><canvas id="gMeses"></canvas></div>
+        </div>
+
+        <div class="bloco">
+          <h4>Exportar o mês</h4>
+          <p class="info">A planilha abre no Excel e no Google Planilhas. No PDF, escolha "Salvar como PDF" na tela de impressão.</p>
+          <div class="exportar">
+            <button id="btnCsv" data-ic="grid">Planilha</button>
+            <button id="btnPdf" data-ic="file">PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ASSISTENTE ===== -->
+      <div id="vIA" class="hide">
+        <div class="relTopo">
+          <button class="icBtn am voltar" data-ic="back"></button>
+          <h2>Assistente</h2>
+          <button class="icBtn" id="btnLimparChat" data-ic="trash" title="Limpar conversa"></button>
+        </div>
+        <div class="seletorIA">
+          <label for="selModelo">Modelo de IA</label>
+          <div class="selLinha">
+            <select id="selModelo">
+              <option>Carregando modelos…</option>
+            </select>
+            <button class="icBtn" id="btnRecarregarModelos" data-ic="refresh" title="Atualizar lista de modelos"></button>
+          </div>
+          <small id="infoModelo"></small>
+        </div>
+        <button class="btnAmarelo" id="btnAnalise" data-ic="chart" style="margin:0 0 12px">Gerar análise do mês</button>
+        <div class="chips" id="chips">
+          <button>Como aumentar meu lucro?</button>
+          <button>Qual app e qual dia rendem mais?</button>
+          <button>Meu ganho por hora está bom?</button>
+          <button>Estou gastando muito com combustível?</button>
+          <button>Como está a manutenção do carro?</button>
+          <button>Quanto preciso faturar por dia para pagar os custos?</button>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="caixaChat">
+          <form class="in" id="formChat">
+            <input id="inChat" placeholder="Pergunte sobre seus ganhos, gastos, metas…" autocomplete="off">
+            <button type="submit" data-ic="send"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="carregando" id="carregando">Carregando…</div>
+    <div id="printArea"></div>
+
+    <!-- ================= MODAL LANÇAMENTO ================= -->
+    <div class="modalFundo hide" id="modalDia">
+      <div class="modal">
+        <h3 id="modalDiaTitulo">Diária</h3>
+
+        <h5>Jornada</h5>
+        <div class="dupla">
+          <div class="campo"><label>Início</label>
+            <div class="comAgora"><input id="iInicio" type="time"><button type="button" data-agora="iInicio">Agora</button></div>
+          </div>
+          <div class="campo"><label>Fim</label>
+            <div class="comAgora"><input id="iFim" type="time"><button type="button" data-agora="iFim">Agora</button></div>
+          </div>
+        </div>
+        <div class="dupla">
+          <div class="campo"><label>Pausas (minutos)</label><input id="iPausa" type="number" inputmode="numeric" placeholder="0"></div>
+          <div class="campo"><label>Total trabalhado</label><input id="iTotalH" type="text" readonly="" value="—"></div>
+        </div>
+
+        <h5>Faturamento por app</h5>
+        <div class="dupla">
+          <div class="campo appCampo"><label><i style="background:var(--uber)"></i>Uber (R$)</label><input id="iUber" class="iApp" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+          <div class="campo appCampo"><label><i style="background:var(--n99)"></i>99 (R$)</label><input id="iN99" class="iApp" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        </div>
+        <div class="dupla">
+          <div class="campo appCampo"><label><i style="background:var(--indrive)"></i>InDrive (R$)</label><input id="iIndrive" class="iApp" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+          <div class="campo appCampo"><label><i style="background:var(--part)"></i>Particular/Outros (R$)</label><input id="iPart" class="iApp" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        </div>
+        <div class="totalApps"><span>Total bruto</span><span class="verde" id="totalApps">R$ 0,00</span></div>
+
+        <h5>Despesas do dia</h5>
+        <div class="dupla">
+          <div class="campo"><label>Combustível (R$)</label><input id="iComb" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+          <div class="campo"><label>Alimentação (R$)</label><input id="iAlim" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        </div>
+        <div class="campo"><label>Outras despesas (R$)</label><input id="iOutras" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+
+        <h5>Rodagem</h5>
+        <div class="dupla">
+          <div class="campo"><label>Km rodados no dia</label>
+            <div class="sufixo"><input id="iKm" type="text" inputmode="numeric" placeholder="0"><span>km</span></div>
+          </div>
+          <div class="campo"><label>Nº de corridas</label><input id="iCorridas" type="number" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="previa" id="previaKm"></div>
+        <p class="info" style="margin-top:2px">Digite só o número: 12 = 12 km · 120 = 120 km · 1200 = 1.200 km. Esses km entram no contador de manutenção.</p>
+
+        <label class="chk"><input type="checkbox" id="iFinal"> Finalizar diária (encerrar o dia)</label>
+        <button class="btnAmarelo" id="btnSalvarDia" data-ic="check">Salvar</button>
+        <button class="btnCinza" id="btnApagarDia" data-ic="trash">Apagar lançamento do dia</button>
+        <button class="btnCinza" data-fechar="modalDia">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL CUSTOS FIXOS ================= -->
+    <div class="modalFundo hide" id="modalCustos">
+      <div class="modal">
+        <h3>Custos fixos mensais</h3>
+        <p class="info">Ex.: financiamento ou aluguel do carro, seguro, IPVA ÷ 12, internet. O total é dividido pelos dias que você pretende rodar no mês.</p>
+        <div id="listaCustos"></div>
+        <button class="btnCinza" id="btnAddCusto" data-ic="plus">Adicionar custo</button>
+        <div class="campo" style="margin-top:14px"><label>Dias de trabalho por mês (para ratear)</label><input id="iDiasMes" type="number" inputmode="numeric" min="1" max="31"></div>
+        <p class="info" id="previaRateio"></p>
+        <button class="btnAmarelo" id="btnSalvarCustos" data-ic="check">Salvar custos</button>
+        <button class="btnCinza" data-fechar="modalCustos">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- ================= MODAL MANUTENÇÃO ================= -->
+    <div class="modalFundo hide" id="modalManut">
+      <div class="modal">
+        <h3>Manutenção</h3>
+        <p class="info">A contagem usa os <b>km rodados que você lança em cada diária</b>, a partir da data da última troca. Exemplo: trocou o óleo hoje, troca a cada 15.000 km. Se hoje lançou 1 km, faltam 14.999 km.</p>
+        <div id="listaManut"></div>
+        <button class="btnCinza" id="btnAddManut" data-ic="plus">Adicionar item</button>
+        <button class="btnCinza" id="btnNotif" data-ic="bell">Ativar avisos no celular</button>
+        <button class="btnAmarelo" id="btnSalvarManut" data-ic="check" style="margin-top:12px">Salvar manutenção</button>
+        <button class="btnCinza" data-fechar="modalManut">Fechar</button>
+      </div>
+    </div>
+
+    <!-- ================= MENU ================= -->
+    <div class="modalFundo hide" id="modalMenu">
+      <div class="modal menuLista">
+        <h3>Menu</h3>
+        <button class="mi" id="mRel" data-ic="chart">Relatórios e gráficos</button>
+        <button class="mi" id="mIA" data-ic="chat">Assistente</button>
+        <button class="mi" id="mManut" data-ic="wrench">Manutenção do carro</button>
+        <button class="mi" id="mCustos" data-ic="sliders">Custos fixos e rateio</button>
+        <button class="mi" id="mCsv" data-ic="grid">Baixar planilha do mês</button>
+        <button class="mi" id="mPdf" data-ic="file">Baixar PDF do mês</button>
+        <button class="mi" id="mHoje" data-ic="calendar">Ir para hoje</button>
+        <button class="mi" id="mSair" data-ic="logout">Sair da conta</button>
+        <button class="btnCinza" data-fechar="modalMenu">Fechar</button>
+      </div>
+    </div>
+
+    <!-- Firebase (compat) + Chart.js -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+      /* ================= CONFIGURAÇÃO ================= */
+      const firebaseConfig = {
+        apiKey: "AIzaSyDJBdK9I-jtg9ujTc9Xsxr-hnPfkId4wIU",
+        authDomain: "pdv1-77632.firebaseapp.com",
+        databaseURL: "https://pdv1-77632-default-rtdb.firebaseio.com",
+        projectId: "pdv1-77632",
+        storageBucket: "pdv1-77632.firebasestorage.app",
+        messagingSenderId: "246033791117",
+        appId: "1:246033791117:web:7b70b511ea8d8c5ba1cac4"
+      };
+      const IA_KEY = "AQ.Ab8RN6LmzBV_CG5Krbw6HVqS95UP9RmxPwuu9zPGK2M52eEbaQ";
+      const IA_MODELOS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash"]; // tenta na ordem
+      const TZ = "America/Recife"; // mesmo fuso de Fortaleza (UTC-3, sem horário de verão)
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.database();
+
+      /* ================= ÍCONES (traço) ================= */
+      const ICONES = {
+        menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+        chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+        chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/>',
+        coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+        left: '<polyline points="15 18 9 12 15 6"/>',
+        right: '<polyline points="9 18 15 12 9 6"/>',
+        back: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+        play: '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>',
+        stop: '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+        clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+        sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+        grid: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/>',
+        file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>',
+        calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+        trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+        refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+        send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>'
+      };
+
+      function ic(n, cls = "") {
+        return `<svg class="ico ${cls}" viewBox="0 0 24 24">${ICONES[n]||""}</svg>`;
+      }
+      document.querySelectorAll("[data-ic]").forEach(el => el.insertAdjacentHTML("afterbegin", ic(el.dataset.ic)));
+
+      /* ================= DATA E HORA (RECIFE) ================= */
+      const fmtRecife = new Intl.DateTimeFormat("en-CA", {
+        timeZone: TZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+
+      function partes(d = new Date()) {
+        const o = {};
+        fmtRecife.formatToParts(d).forEach(p => o[p.type] = p.value);
+        return o;
+      }
+
+      function hojeK() {
+        const o = partes();
+        return `${o.year}-${o.month}-${o.day}`;
+      }
+
+      function horaAgora() {
+        const o = partes();
+        return `${o.hour}:${o.minute}`;
+      }
+
+      function carimbo() {
+        const o = partes();
+        return `${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}:${o.second}`;
+      }
+
+      function dataHoraBR() {
+        return new Date().toLocaleString("pt-BR", {
+          timeZone: TZ
+        });
+      }
+
+      /* ================= ESTADO ================= */
+      const $ = id => document.getElementById(id);
+      const APPS = [{
+          id: "uber",
+          nome: "Uber",
+          cor: "#e8e8e8",
+          input: "iUber"
+        },
+        {
+          id: "n99",
+          nome: "99",
+          cor: "#ffd60a",
+          input: "iN99"
+        },
+        {
+          id: "indrive",
+          nome: "InDrive",
+          cor: "#b6f24a",
+          input: "iIndrive"
+        },
+        {
+          id: "part",
+          nome: "Particular/Outros",
+          cor: "#a678f0",
+          input: "iPart"
+        }
+      ];
+      const MANUT_PADRAO = [{
+          nome: "Óleo do motor",
+          intervalo: 10000,
+          aviso: 1000,
+          dataTroca: "",
+          kmAntes: 0
+        },
+        {
+          nome: "Filtro de ar",
+          intervalo: 10000,
+          aviso: 1000,
+          dataTroca: "",
+          kmAntes: 0
+        },
+        {
+          nome: "Rodízio e alinhamento",
+          intervalo: 10000,
+          aviso: 1000,
+          dataTroca: "",
+          kmAntes: 0
+        },
+        {
+          nome: "Pneus",
+          intervalo: 40000,
+          aviso: 3000,
+          dataTroca: "",
+          kmAntes: 0
+        }
+      ];
+
+      let user = null;
+      let dias = {};
+      let config = {
+        custos: [],
+        diasMes: 26,
+        manut: []
+      };
+      let refDias = null,
+        refConfig = null;
+      let mesVisto = deChave(hojeK());
+      mesVisto.setDate(1);
+      let diaSel = hojeK();
+      let tela = "inicio";
+      const graficos = {};
+      const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+      const MESES_C = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+      const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+      const SEMANA_L = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+      function chave(d) {
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function deChave(k) {
+        const [a, m, d] = k.split("-").map(Number);
+        return new Date(a, m - 1, d);
+      }
+
+      function dataBR(k) {
+        const [a, m, d] = k.split("-");
+        return `${d}/${m}/${a}`;
+      }
+
+      function brl(v) {
+        return (v < 0 ? "-" : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function brl0(v) {
+        return (v < 0 ? "-" : "") + "R$ " + Math.abs(Math.round(v)).toLocaleString("pt-BR");
+      }
+
+      function num(v) {
+        const n = parseFloat(String(v ?? "").replace(",", "."));
+        return isNaN(n) ? 0 : n;
+      }
+
+      function kmNum(v) {
+        return num(String(v ?? "").replace(/[.\s]/g, "").replace(/km/i, ""));
+      } // "1.200" -> 1200
+      function kmF(v) {
+        return Math.round(v).toLocaleString("pt-BR") + " km";
+      }
+
+      function fH(h) {
+        const t = Math.round((h || 0) * 60);
+        return Math.floor(t / 60) + "h" + String(t % 60).padStart(2, "0");
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(/[&<>"]/g, c => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;"
+        } [c]));
+      }
+
+      function toast(t) {
+        const e = document.createElement("div");
+        e.className = "toast";
+        e.textContent = t;
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 2400);
+      }
+
+      function lista(v) {
+        return v ? Object.values(v) : [];
+      }
+
+      function lsGet(k) {
+        try {
+          return localStorage.getItem(k);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function lsSet(k, v) {
+        try {
+          localStorage.setItem(k, v);
+        } catch (e) {}
+      }
+
+      /* ================= AUTENTICAÇÃO ================= */
+      let modoCadastro = false;
+
+      function setModo(cad) {
+        modoCadastro = cad;
+        $("abaEntrar").classList.toggle("on", !cad);
+        $("abaCadastrar").classList.toggle("on", cad);
+        $("campoNome").classList.toggle("hide", !cad);
+        $("campoSenha2").classList.toggle("hide", !cad);
+        $("btnEsqueci").classList.toggle("hide", cad);
+        $("btnAuth").textContent = cad ? "Criar conta" : "Entrar";
+        $("senha").autocomplete = cad ? "new-password" : "current-password";
+        msg("");
+      }
+      $("abaEntrar").onclick = () => setModo(false);
+      $("abaCadastrar").onclick = () => setModo(true);
+
+      function msg(t, tipo = "erro") {
+        const m = $("msgAuth");
+        m.textContent = t;
+        m.className = "msg " + tipo;
+      }
+
+      const ERROS = {
+        "auth/invalid-email": "E-mail inválido.",
+        "auth/user-not-found": "Usuário não encontrado.",
+        "auth/wrong-password": "Senha incorreta.",
+        "auth/invalid-credential": "E-mail ou senha incorretos.",
+        "auth/invalid-login-credentials": "E-mail ou senha incorretos.",
+        "auth/email-already-in-use": "Esse e-mail já está cadastrado.",
+        "auth/weak-password": "Senha fraca (mínimo 6 caracteres).",
+        "auth/too-many-requests": "Muitas tentativas. Aguarde um pouco.",
+        "auth/network-request-failed": "Sem conexão com a internet.",
+        "auth/operation-not-allowed": "Login por e-mail/senha não está ativado no Firebase."
+      };
+
+      $("formAuth").onsubmit = async e => {
+        e.preventDefault();
+        const email = $("email").value.trim(),
+          senha = $("senha").value;
+        $("btnAuth").disabled = true;
+        try {
+          if (modoCadastro) {
+            if (senha !== $("senha2").value) {
+              msg("As senhas não conferem.");
+              return;
+            }
+            const nome = $("nome").value.trim() || email.split("@")[0];
+            const cred = await auth.createUserWithEmailAndPassword(email, senha);
+            await cred.user.updateProfile({
+              displayName: nome
+            });
+            await db.ref("motoristas/" + cred.user.uid + "/perfil").set({
+              nome,
+              email,
+              fuso: TZ,
+              criadoEm: firebase.database.ServerValue.TIMESTAMP,
+              criadoEmLocal: carimbo()
+            });
+            $("ola").textContent = "Olá, " + nome;
+          } else {
+            await auth.signInWithEmailAndPassword(email, senha);
+          }
+        } catch (err) {
+          msg(ERROS[err.code] || err.message);
+        } finally {
+          $("btnAuth").disabled = false;
+        }
+      };
+
+      $("btnEsqueci").onclick = async () => {
+        const email = $("email").value.trim();
+        if (!email) {
+          msg("Digite seu e-mail acima primeiro.");
+          return;
+        }
+        try {
+          await auth.sendPasswordResetEmail(email);
+          msg("Enviamos um link para redefinir a senha.", "ok");
+        } catch (err) {
+          msg(ERROS[err.code] || err.message);
+        }
+      };
+
+      auth.onAuthStateChanged(u => {
+        $("carregando").classList.add("hide");
+        if (refDias) {
+          refDias.off();
+          refConfig.off();
+          refDias = refConfig = null;
+        }
+        user = u;
+        if (!u) {
+          $("app").classList.add("hide");
+          $("telaLogin").classList.remove("hide");
+          dias = {};
+          historico = [];
+          $("chat").innerHTML = "";
+          return;
+        }
+        $("telaLogin").classList.add("hide");
+        $("app").classList.remove("hide");
+        $("ola").textContent = "Olá, " + (u.displayName || u.email.split("@")[0]);
+        const base = "motoristas/" + u.uid;
+        refDias = db.ref(base + "/dias");
+        refConfig = db.ref(base + "/config");
+        refDias.on("value", s => {
+          dias = s.val() || {};
+          render();
+        });
+        refConfig.on("value", s => {
+          const c = s.val() || {};
+          if (c.iaModelo && c.iaModelo !== modeloEscolhido) escolherModelo(c.iaModelo, false); // sincroniza entre aparelhos
+          const man = c.manut ? lista(c.manut) : MANUT_PADRAO.map(m => ({
+            ...m
+          }));
+          config = {
+            custos: lista(c.custos),
+            diasMes: c.diasMes || 26,
+            manut: man.map(m => ({
+              nome: m.nome || "",
+              intervalo: num(m.intervalo) || 10000,
+              aviso: m.aviso != null ? num(m.aviso) : 1000,
+              dataTroca: m.dataTroca || "",
+              kmAntes: num(m.kmAntes)
+            }))
+          };
+          render();
+        });
+      });
+
+      /* relógio de Recife + virada do dia */
+      let ultimoDia = hojeK();
+
+      function tick() {
+        const agora = new Date();
+        $("relogio").textContent = agora.toLocaleDateString("pt-BR", {
+            timeZone: TZ,
+            weekday: "long",
+            day: "2-digit",
+            month: "long"
+          }) +
+          " · " + horaAgora();
+        const h = hojeK();
+        if (h !== ultimoDia) {
+          if (diaSel === ultimoDia) diaSel = h;
+          ultimoDia = h;
+          render();
+        } else if (user && tela === "inicio" && diaSel === h && dias[h] && dias[h].inicio && !dias[h].fim) renderOperacao();
+      }
+      setInterval(tick, 30000);
+      tick();
+
+      /* ================= CÁLCULOS ================= */
+      function custoFixoMensal() {
+        return config.custos.reduce((t, c) => t + num(c.valor), 0);
+      }
+
+      function rateioDia() {
+        return config.diasMes > 0 ? custoFixoMensal() / config.diasMes : 0;
+      }
+
+      function minutos(hhmm) {
+        if (!hhmm) return null;
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      // horas trabalhadas: usa início/fim; se a diária de hoje está aberta, conta até agora
+      function horasDo(d, k) {
+        if (!d) return 0;
+        if (d.inicio) {
+          const i = minutos(d.inicio);
+          let f = d.fim ? minutos(d.fim) : (k === hojeK() ? minutos(horaAgora()) : null);
+          if (f == null) return 0;
+          if (f < i) f += 1440; // passou da meia-noite
+          return Math.max(0, (f - i - num(d.pausa)) / 60);
+        }
+        return num(d.horas);
+      }
+
+      function appsDo(d) {
+        const r = {
+          uber: 0,
+          n99: 0,
+          indrive: 0,
+          part: 0
+        };
+        if (!d || d.folga) return r;
+        if (d.apps) {
+          APPS.forEach(a => r[a.id] = num(d.apps[a.id]));
+        } else r.part = num(d.bruto);
+        return r;
+      }
+
+      function calc(d, k) {
+        if (!d || d.folga) return null;
+        const apps = appsDo(d);
+        const bruto = APPS.reduce((t, a) => t + apps[a.id], 0);
+        const fixo = d.fixo != null ? num(d.fixo) : rateioDia();
+        const despesas = num(d.combustivel) + num(d.alimentacao) + num(d.outras);
+        return {
+          apps,
+          bruto,
+          comb: num(d.combustivel),
+          alim: num(d.alimentacao),
+          outras: num(d.outras),
+          fixo,
+          despesas,
+          equil: despesas + fixo,
+          lucro: bruto - despesas - fixo,
+          km: num(d.km),
+          corridas: num(d.corridas),
+          horas: horasDo(d, k)
+        };
+      }
+
+      function diasDoMes(ano, mes) {
+        const out = [],
+          total = new Date(ano, mes + 1, 0).getDate();
+        for (let d = 1; d <= total; d++) {
+          const k = chave(new Date(ano, mes, d));
+          out.push({
+            k,
+            dia: d,
+            reg: dias[k]
+          });
+        }
+        return out;
+      }
+
+      function resumoMes(ano, mes) {
+        const r = {
+          bruto: 0,
+          lucro: 0,
+          despesas: 0,
+          comb: 0,
+          alim: 0,
+          outras: 0,
+          fixo: 0,
+          km: 0,
+          corridas: 0,
+          horas: 0,
+          trab: 0,
+          folgas: 0,
+          apps: {
+            uber: 0,
+            n99: 0,
+            indrive: 0,
+            part: 0
+          },
+          diasApp: {
+            uber: 0,
+            n99: 0,
+            indrive: 0,
+            part: 0
+          }
+        };
+        diasDoMes(ano, mes).forEach(({
+          k,
+          reg
+        }) => {
+          if (!reg) return;
+          if (reg.folga) {
+            r.folgas++;
+            return;
+          }
+          const c = calc(reg, k);
+          r.trab++;
+          r.bruto += c.bruto;
+          r.lucro += c.lucro;
+          r.despesas += c.despesas;
+          r.fixo += c.fixo;
+          r.comb += c.comb;
+          r.alim += c.alim;
+          r.outras += c.outras;
+          r.km += c.km;
+          r.corridas += c.corridas;
+          r.horas += c.horas;
+          APPS.forEach(a => {
+            r.apps[a.id] += c.apps[a.id];
+            if (c.apps[a.id] > 0) r.diasApp[a.id]++;
+          });
+        });
+        return r;
+      }
+
+      /* ================= MANUTENÇÃO ================= */
+      // km rodados desde a troca = km informados antes + soma dos km lançados a partir da data da troca
+      function kmDesde(m) {
+        if (!m.dataTroca) return 0;
+        let t = num(m.kmAntes);
+        Object.entries(dias).forEach(([k, d]) => {
+          if (d && !d.folga && k >= m.dataTroca) t += num(d.km);
+        });
+        return t;
+      }
+
+      function statusManut(m) {
+        if (!m.dataTroca) return {
+          configurado: false,
+          nivel: "ok"
+        };
+        const rodados = kmDesde(m),
+          intervalo = num(m.intervalo) || 1;
+        const falta = intervalo - rodados;
+        const nivel = falta <= 0 ? "vencido" : falta <= num(m.aviso) ? "perto" : "ok";
+        return {
+          configurado: true,
+          rodados,
+          falta,
+          intervalo,
+          nivel,
+          pct: Math.min(100, rodados / intervalo * 100)
+        };
+      }
+
+      function htmlBarra(m, s) {
+        if (!s.configurado) return `<div class="barraItem"><div class="top"><span>${esc(m.nome)}</span><span>não configurado</span></div>
+      <small>Informe a data da última troca em Manutenção.</small></div>`;
+        const txt = s.falta <= 0 ? `<span class="vermelho">vencido há ${kmF(-s.falta)}</span>` : `faltam ${kmF(s.falta)}`;
+        return `<div class="barraItem"><div class="top"><span>${esc(m.nome)}</span><span>${txt}</span></div>
+      <div class="barra ${s.nivel==="ok"?"":s.nivel}"><div style="width:${s.pct}%"></div></div>
+      <small>Rodados desde a troca (${dataBR(m.dataTroca)}): <b>${kmF(s.rodados)}</b> de ${kmF(s.intervalo)}</small></div>`;
+      }
+
+      function renderManutencao() {
+        const box = $("alertas");
+        box.innerHTML = "";
+        const home = $("manHome");
+        const itens = config.manut.map(m => ({
+          m,
+          s: statusManut(m)
+        }));
+        itens.filter(x => x.s.nivel !== "ok").forEach(({
+          m,
+          s
+        }) => {
+          const el = document.createElement("div");
+          el.className = "alerta" + (s.nivel === "vencido" ? " vencido" : "");
+          el.innerHTML = ic("alert") + `<span><b>${esc(m.nome)}</b> — ${s.falta<=0 ? "troca vencida há "+kmF(-s.falta) : "faltam "+kmF(s.falta)+" para a troca"}</span>`;
+          el.onclick = abrirManut;
+          box.appendChild(el);
+        });
+        const conf = itens.filter(x => x.s.configurado);
+        home.innerHTML = conf.length ?
+          conf.map(({
+            m,
+            s
+          }) => htmlBarra(m, s)).join("") :
+          `<p class="info" style="margin:0">Cadastre a data da última troca de óleo para o app contar os km e avisar quando estiver perto.</p>`;
+        notificarManut(itens);
+      }
+
+      function notificarManut(itens) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        const h = hojeK();
+        itens.filter(x => x.s.nivel !== "ok").forEach(({
+          m,
+          s
+        }) => {
+          const k = "cl-notif-" + m.nome + "-" + s.nivel + "-" + h;
+          if (lsGet(k)) return;
+          lsSet(k, "1");
+          try {
+            new Notification("Manutenção: " + m.nome, {
+              body: s.falta <= 0 ? `Troca vencida há ${kmF(-s.falta)}.` : `Faltam ${kmF(s.falta)} para a próxima troca.`,
+              tag: "cl-" + m.nome
+            });
+          } catch (e) {}
+        });
+      }
+
+      /* ================= NAVEGAÇÃO ENTRE TELAS ================= */
+      function irPara(t) {
+        tela = t;
+        $("vInicio").classList.toggle("hide", t !== "inicio");
+        $("vRel").classList.toggle("hide", t !== "rel");
+        $("vIA").classList.toggle("hide", t !== "ia");
+        window.scrollTo(0, 0);
+        if (t === "ia") carregarModelos();
+        render();
+      }
+      document.querySelectorAll(".voltar").forEach(b => b.onclick = () => irPara("inicio"));
+      $("btnAbrirRel").onclick = () => irPara("rel");
+      $("btnAbrirIA").onclick = () => irPara("ia");
+
+      /* ================= RENDER INÍCIO ================= */
+      function render() {
+        if (!user) return;
+        renderManutencao();
+        if (tela === "rel") {
+          renderRel();
+          return;
+        }
+        if (tela === "ia") return;
+        const ano = mesVisto.getFullYear(),
+          mes = mesVisto.getMonth(),
+          hk = hojeK();
+        $("tituloMes").textContent = MESES[mes] + " de " + ano;
+
+        const offset = (new Date(ano, mes, 1).getDay() + 6) % 7;
+        const cont = $("dias");
+        cont.innerHTML = "";
+        for (let i = 0; i < offset; i++) cont.appendChild(document.createElement("div"));
+
+        diasDoMes(ano, mes).forEach(({
+          k,
+          dia,
+          reg
+        }) => {
+          const el = document.createElement("div");
+          el.className = "dia";
+          if (k === hk) el.classList.add("hoje");
+          if (k === diaSel) el.classList.add("sel");
+          let tag = "";
+          if (reg && reg.folga) {
+            el.classList.add("folga");
+            tag = `<span class="tag fol">FOLGA</span>`;
+          } else if (reg) {
+            const v = Math.round(calc(reg, k).lucro);
+            const aberta = !reg.finalizada && reg.inicio && !reg.fim;
+            tag = `<span class="tag ${aberta?"and":(v>=0?"pos":"neg")}">${v>=0?"+":""}${v}</span>`;
+          }
+          el.innerHTML = `<div class="n">${dia}</div>${tag}`;
+          el.onclick = () => {
+            diaSel = k;
+            render();
+          };
+          cont.appendChild(el);
+        });
+
+        const r = resumoMes(ano, mes);
+        $("rmBruto").textContent = brl0(r.bruto);
+        $("rmLucro").textContent = brl0(r.lucro);
+        $("rmLucro").className = r.lucro >= 0 ? "verde" : "vermelho";
+        $("rmHoras").textContent = fH(r.horas);
+        renderOperacao();
+      }
+
+      function renderOperacao() {
+        const dt = deChave(diaSel),
+          hk = hojeK();
+        const dm = String(dt.getDate()).padStart(2, "0") + "/" + String(dt.getMonth() + 1).padStart(2, "0");
+        const reg = dias[diaSel];
+        $("opTitulo").textContent = "Operação: " + dt.getDate() + " de " + MESES[dt.getMonth()];
+        $("txtLancar").textContent = (reg && !reg.folga ? "Editar Diária de " : (diaSel === hk ? "Iniciar Diária de " : "Lançar Diária de ")) + dm;
+        $("btnFolga").classList.toggle("ativa", !!(reg && reg.folga));
+        $("btnFolga").querySelector("span").textContent = reg && reg.folga ? "Tirar folga" : "Folga";
+        const aberta = reg && !reg.folga && reg.inicio && !reg.fim && !reg.finalizada;
+        $("btnEncerrar").classList.toggle("hide", !(aberta && diaSel === hk));
+
+        const st = $("opStatus");
+        if (reg && reg.folga) {
+          st.className = "status fol";
+          st.textContent = "Folga";
+        } else if (reg && reg.finalizada) {
+          st.className = "status fin";
+          st.textContent = "Finalizada";
+        } else if (reg) {
+          st.className = "status";
+          st.textContent = "Em Andamento";
+        } else {
+          st.className = "status vaz";
+          st.textContent = "Sem lançamento";
+        }
+
+        let c = calc(reg, diaSel);
+        if (!c) {
+          const f = reg && reg.folga ? 0 : rateioDia();
+          c = {
+            apps: appsDo(null),
+            bruto: 0,
+            comb: 0,
+            alim: 0,
+            outras: 0,
+            fixo: f,
+            equil: f,
+            lucro: -f,
+            horas: 0
+          };
+        }
+        // jornada
+        let jt = "Jornada não iniciada";
+        if (reg && reg.folga) jt = "Dia de folga";
+        else if (reg && reg.inicio) jt = `${reg.inicio} – ${reg.fim || (diaSel===hk ? "em andamento" : "sem fim")} · ${fH(c.horas)}${num(reg.pausa)?` (pausa ${num(reg.pausa)} min)`:""}`;
+        else if (reg && c.horas) jt = `${fH(c.horas)} trabalhadas`;
+        $("vJornada").textContent = jt;
+        $("vPorHora").textContent = c.horas > 0 && c.bruto > 0 ? brl(c.bruto / c.horas) + "/h" : "";
+
+        $("vBruto").textContent = brl(c.bruto);
+        $("vApps").innerHTML = APPS.filter(a => c.apps[a.id] > 0)
+          .map(a => `<div class="sublinha"><span><i style="background:${a.cor}"></i>${a.nome}</span><span>${brl(c.apps[a.id])}</span></div>`).join("");
+        $("vComb").textContent = brl(-c.comb);
+        $("vAlim").textContent = brl(-c.alim);
+        $("vOutras").textContent = brl(-c.outras);
+        $("vFixo").textContent = brl(-c.fixo);
+        $("vEquil").textContent = brl(c.equil);
+        $("vLucro").textContent = brl(c.lucro);
+        $("vLucro").className = c.lucro >= 0 ? "verde" : "vermelho";
+      }
+
+      $("mesAnt").onclick = () => {
+        mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() - 1, 1);
+        render();
+      };
+      $("mesProx").onclick = () => {
+        mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 1);
+        render();
+      };
+
+      /* ================= RELATÓRIOS ================= */
+      $("relAnt").onclick = () => {
+        mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() - 1, 1);
+        render();
+      };
+      $("relProx").onclick = () => {
+        mesVisto = new Date(mesVisto.getFullYear(), mesVisto.getMonth() + 1, 1);
+        render();
+      };
+
+      function grafico(id, cfg) {
+        if (typeof Chart === "undefined") return;
+        if (graficos[id]) graficos[id].destroy();
+        graficos[id] = new Chart($(id), cfg);
+      }
+      if (typeof Chart !== "undefined") {
+        Chart.defaults.color = "#8d8796";
+        Chart.defaults.borderColor = "#2d2738";
+        Chart.defaults.font.family = "system-ui, sans-serif";
+      }
+      const eixoR = {
+        ticks: {
+          callback: v => "R$ " + v.toLocaleString("pt-BR")
+        }
+      };
+      const tipR = {
+        callbacks: {
+          label: c => (c.dataset.label ? c.dataset.label + ": " : "") + brl(c.parsed.y ?? c.parsed)
+        }
+      };
+
+      function estatSemana() {
+        const soma = [0, 0, 0, 0, 0, 0, 0],
+          qtd = [0, 0, 0, 0, 0, 0, 0],
+          horas = [0, 0, 0, 0, 0, 0, 0];
+        Object.entries(dias).forEach(([k, d]) => {
+          if (!d || d.folga) return;
+          const w = deChave(k).getDay(),
+            c = calc(d, k);
+          soma[w] += c.lucro;
+          qtd[w]++;
+          horas[w] += c.horas;
+        });
+        return {
+          soma,
+          qtd,
+          horas
+        };
+      }
+
+      function renderRel() {
+        const ano = mesVisto.getFullYear(),
+          mes = mesVisto.getMonth();
+        $("relMes").textContent = MESES[mes] + " de " + ano;
+        const r = resumoMes(ano, mes);
+
+        $("kBruto").textContent = brl0(r.bruto);
+        $("kLucro").textContent = brl0(r.lucro);
+        $("kLucro").className = r.lucro >= 0 ? "verde" : "vermelho";
+        $("kHoras").textContent = fH(r.horas);
+        $("kHora").textContent = r.horas ? brl(r.bruto / r.horas) : "—";
+        $("kMedia").textContent = r.trab ? brl(r.lucro / r.trab) : "—";
+        $("kKm").textContent = r.km ? brl(r.bruto / r.km) : "—";
+
+        /* apps */
+        const comValor = APPS.filter(a => r.apps[a.id] > 0);
+        grafico("gApps", {
+          type: "doughnut",
+          data: {
+            labels: comValor.map(a => a.nome),
+            datasets: [{
+              data: comValor.map(a => r.apps[a.id]),
+              backgroundColor: comValor.map(a => a.cor),
+              borderColor: "#1c1822",
+              borderWidth: 3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "62%",
+            plugins: {
+              legend: {
+                position: "right",
+                labels: {
+                  color: "#f2f0f5",
+                  boxWidth: 12
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: c => c.label + ": " + brl(c.parsed) + " (" + (r.bruto ? (c.parsed / r.bruto * 100).toFixed(0) : 0) + "%)"
+                }
+              }
+            }
+          }
+        });
+        const ord = [...APPS].sort((a, b) => r.apps[b.id] - r.apps[a.id]);
+        $("tabApps").innerHTML = `<tr><th>App</th><th>Total</th><th>%</th><th>Dias</th><th>Média/dia</th></tr>` +
+          ord.map(a => {
+            const v = r.apps[a.id],
+              d = r.diasApp[a.id];
+            return `<tr><td><i style="background:${a.cor}"></i>${a.nome}</td><td>${brl0(v)}</td><td>${r.bruto?(v/r.bruto*100).toFixed(0):0}%</td><td>${d}</td><td>${d?brl0(v/d):"—"}</td></tr>`;
+          }).join("");
+        const melhorMedia = APPS.filter(a => r.diasApp[a.id]).sort((a, b) => r.apps[b.id] / r.diasApp[b.id] - r.apps[a.id] / r.diasApp[a.id])[0];
+        $("melhorApp").innerHTML = melhorMedia ?
+          `<div class="destaque">Maior faturamento no mês: <b>${ord[0].nome}</b>. Melhor média por dia usado: <b>${melhorMedia.nome}</b> (${brl0(r.apps[melhorMedia.id]/r.diasApp[melhorMedia.id])}).</div>` :
+          `<p class="info">Nenhum faturamento lançado neste mês.</p>`;
+
+        /* dias trabalhados no mês */
+        const ds = diasDoMes(ano, mes).filter(x => x.reg && !x.reg.folga).map(x => ({
+          ...x,
+          c: calc(x.reg, x.k)
+        }));
+        const lbl = ds.map(x => String(x.dia).padStart(2, "0"));
+
+        /* horas */
+        const hrs = ds.map(x => Math.round(x.c.horas * 100) / 100);
+        const rph = ds.map(x => x.c.horas > 0 ? Math.round(x.c.bruto / x.c.horas * 100) / 100 : null);
+        grafico("gHoras", {
+          data: {
+            labels: lbl,
+            datasets: [{
+                type: "bar",
+                label: "Horas",
+                data: hrs,
+                backgroundColor: "#7b3fd4",
+                borderRadius: 4,
+                yAxisID: "y",
+                order: 2
+              },
+              {
+                type: "line",
+                label: "R$/hora",
+                data: rph,
+                borderColor: "#ffd60a",
+                backgroundColor: "#ffd60a",
+                yAxisID: "y1",
+                tension: .3,
+                pointRadius: 3,
+                spanGaps: true,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: {
+                  color: "#f2f0f5",
+                  boxWidth: 12
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: c => c.dataset.yAxisID === "y" ? "Horas: " + fH(c.parsed.y) : "R$/hora: " + brl(c.parsed.y)
+                }
+              }
+            },
+            scales: {
+              y: {
+                position: "left",
+                beginAtZero: true,
+                ticks: {
+                  callback: v => v + "h"
+                }
+              },
+              y1: {
+                position: "right",
+                beginAtZero: true,
+                grid: {
+                  drawOnChartArea: false
+                },
+                ticks: {
+                  callback: v => "R$ " + v
+                }
+              },
+              x: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        });
+
+        /* lucro por dia */
+        const vals = ds.map(x => Math.round(x.c.lucro * 100) / 100);
+        grafico("gDias", {
+          type: "bar",
+          data: {
+            labels: lbl,
+            datasets: [{
+              label: "Lucro",
+              data: vals,
+              backgroundColor: vals.map(v => v >= 0 ? "#1f8a3b" : "#c62828"),
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: tipR
+            },
+            scales: {
+              y: eixoR,
+              x: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        });
+
+        /* dia da semana */
+        const {
+          soma,
+          qtd
+        } = estatSemana();
+        const ordemSem = [1, 2, 3, 4, 5, 6, 0];
+        const med = ordemSem.map(w => qtd[w] ? Math.round(soma[w] / qtd[w] * 100) / 100 : 0);
+        grafico("gSemana", {
+          type: "bar",
+          data: {
+            labels: ordemSem.map(w => SEMANA[w] + " (" + qtd[w] + ")"),
+            datasets: [{
+              label: "Lucro médio",
+              data: med,
+              backgroundColor: med.map(v => v >= 0 ? "#7b3fd4" : "#c62828"),
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              },
+              tooltip: tipR
+            },
+            scales: {
+              y: eixoR,
+              x: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        });
+        const comDados = ordemSem.filter(w => qtd[w]);
+        if (comDados.length >= 2) {
+          const melhor = comDados.reduce((a, b) => soma[b] / qtd[b] > soma[a] / qtd[a] ? b : a);
+          const pior = comDados.reduce((a, b) => soma[b] / qtd[b] < soma[a] / qtd[a] ? b : a);
+          $("melhorDia").innerHTML = `<div class="destaque">Melhor dia: <b>${SEMANA_L[melhor]}</b> (${brl0(soma[melhor]/qtd[melhor])} em média). Pior: <b>${SEMANA_L[pior]}</b> (${brl0(soma[pior]/qtd[pior])}).</div>`;
+        } else $("melhorDia").innerHTML = "";
+
+        /* meses */
+        const labs = [],
+          bru = [],
+          luc = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(ano, mes - i, 1),
+            rr = resumoMes(d.getFullYear(), d.getMonth());
+          labs.push(MESES_C[d.getMonth()] + "/" + String(d.getFullYear()).slice(2));
+          bru.push(Math.round(rr.bruto));
+          luc.push(Math.round(rr.lucro));
+        }
+        grafico("gMeses", {
+          type: "bar",
+          data: {
+            labels: labs,
+            datasets: [{
+                label: "Bruto",
+                data: bru,
+                backgroundColor: "#ffd60a",
+                borderRadius: 5
+              },
+              {
+                label: "Lucro",
+                data: luc,
+                backgroundColor: luc.map(v => v >= 0 ? "#1f8a3b" : "#c62828"),
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: {
+                  color: "#f2f0f5",
+                  boxWidth: 12
+                }
+              },
+              tooltip: tipR
+            },
+            scales: {
+              y: eixoR,
+              x: {
+                grid: {
+                  display: false
+                }
+              }
+            }
+          }
+        });
+      }
+
+      /* ================= EXPORTAR ================= */
+      function linhasMes() {
+        return diasDoMes(mesVisto.getFullYear(), mesVisto.getMonth()).filter(x => x.reg).map(({
+          k,
+          reg
+        }) => {
+          const base = {
+            k,
+            data: dataBR(k),
+            sem: SEMANA[deChave(k).getDay()]
+          };
+          if (reg.folga) return {
+            ...base,
+            folga: true
+          };
+          return {
+            ...base,
+            folga: false,
+            reg,
+            status: reg.finalizada ? "Finalizada" : "Em andamento",
+            c: calc(reg, k)
+          };
+        });
+      }
+      const nArq = () => "corrida-lucro-" + mesVisto.getFullYear() + "-" + String(mesVisto.getMonth() + 1).padStart(2, "0");
+
+      function exportarCsv() {
+        const L = linhasMes();
+        if (!L.length) {
+          toast("Nenhum lançamento neste mês");
+          return;
+        }
+        const f = v => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
+        const cab = ["Data", "Dia", "Status", "Início", "Fim", "Pausa (min)", "Horas", "Uber", "99", "InDrive", "Particular/Outros", "Bruto", "Combustível", "Alimentação", "Outras", "Custo fixo", "Lucro", "Km", "Corridas", "R$/hora", "R$/km"];
+        const linhas = [cab.join(";")];
+        const r = resumoMes(mesVisto.getFullYear(), mesVisto.getMonth());
+        L.forEach(l => {
+          if (l.folga) {
+            linhas.push([l.data, l.sem, "Folga"].concat(Array(cab.length - 3).fill("")).join(";"));
+            return;
+          }
+          const c = l.c;
+          linhas.push([l.data, l.sem, l.status, l.reg.inicio || "", l.reg.fim || "", num(l.reg.pausa) || "", fH(c.horas),
+            f(c.apps.uber), f(c.apps.n99), f(c.apps.indrive), f(c.apps.part), f(c.bruto), f(c.comb), f(c.alim), f(c.outras), f(c.fixo), f(c.lucro),
+            c.km, c.corridas, c.horas ? f(c.bruto / c.horas) : "", c.km ? f(c.bruto / c.km) : ""
+          ].join(";"));
+        });
+        linhas.push(["TOTAL", "", r.trab + " dias / " + r.folgas + " folgas", "", "", "", fH(r.horas), f(r.apps.uber), f(r.apps.n99), f(r.apps.indrive), f(r.apps.part),
+          f(r.bruto), f(r.comb), f(r.alim), f(r.outras), f(r.fixo), f(r.lucro), r.km, r.corridas, r.horas ? f(r.bruto / r.horas) : "", r.km ? f(r.bruto / r.km) : ""
+        ].join(";"));
+        const blob = new Blob(["﻿" + linhas.join("\r\n")], {
+          type: "text/csv;charset=utf-8"
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = nArq() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        toast("Planilha baixada");
+      }
+
+      function exportarPdf() {
+        const L = linhasMes();
+        if (!L.length) {
+          toast("Nenhum lançamento neste mês");
+          return;
+        }
+        const ano = mesVisto.getFullYear(),
+          mes = mesVisto.getMonth();
+        const r = resumoMes(ano, mes);
+        const td = v => `<td class="${v<0?"neg":""}">${brl(v)}</td>`;
+        let h = `<h1>Corrida Lucro — ${MESES[mes]} de ${ano}</h1>
+    <div>Motorista: ${esc(user.displayName || user.email)} · Gerado em ${dataHoraBR()} (horário de Recife)</div>
+    <h2>Resumo</h2>
+    <table><tr><th>Bruto</th><th>Despesas do dia</th><th>Custo fixo</th><th>Lucro</th><th>Dias trab.</th><th>Folgas</th><th>Horas</th><th>R$/hora</th><th>Km</th><th>R$/km</th><th>Corridas</th></tr>
+    <tr>${td(r.bruto)}${td(-r.despesas)}${td(-r.fixo)}${td(r.lucro)}<td>${r.trab}</td><td>${r.folgas}</td><td>${fH(r.horas)}</td><td>${r.horas?brl(r.bruto/r.horas):"—"}</td><td>${r.km}</td><td>${r.km?brl(r.bruto/r.km):"—"}</td><td>${r.corridas}</td></tr></table>
+    <h2>Por aplicativo</h2>
+    <table><tr><th>App</th><th>Total</th><th>% do bruto</th><th>Dias usados</th><th>Média por dia</th></tr>
+    ${APPS.map(a=>`<tr><td>${a.nome}</td>${td(r.apps[a.id])}<td>${r.bruto?(r.apps[a.id]/r.bruto*100).toFixed(1):0}%</td><td>${r.diasApp[a.id]}</td><td>${r.diasApp[a.id]?brl(r.apps[a.id]/r.diasApp[a.id]):"—"}</td></tr>`).join("")}
+    </table>
+    <h2>Dia a dia</h2>
+    <table><tr><th>Data</th><th>Dia</th><th>Início</th><th>Fim</th><th>Horas</th><th>Uber</th><th>99</th><th>InDrive</th><th>Part.</th><th>Bruto</th><th>Comb.</th><th>Alim.</th><th>Outras</th><th>Fixo</th><th>Lucro</th><th>Km</th></tr>`;
+        L.forEach(l => {
+          if (l.folga) {
+            h += `<tr><td>${l.data}</td><td>${l.sem}</td><td colspan="14" style="text-align:center">FOLGA</td></tr>`;
+            return;
+          }
+          const c = l.c;
+          h += `<tr><td>${l.data}</td><td>${l.sem}</td><td>${l.reg.inicio||""}</td><td>${l.reg.fim||""}</td><td>${fH(c.horas)}</td>${td(c.apps.uber)}${td(c.apps.n99)}${td(c.apps.indrive)}${td(c.apps.part)}${td(c.bruto)}${td(-c.comb)}${td(-c.alim)}${td(-c.outras)}${td(-c.fixo)}${td(c.lucro)}<td>${c.km}</td></tr>`;
+        });
+        h += `<tr class="tot"><td>TOTAL</td><td></td><td></td><td></td><td>${fH(r.horas)}</td>${td(r.apps.uber)}${td(r.apps.n99)}${td(r.apps.indrive)}${td(r.apps.part)}${td(r.bruto)}${td(-r.comb)}${td(-r.alim)}${td(-r.outras)}${td(-r.fixo)}${td(r.lucro)}<td>${r.km}</td></tr></table>`;
+        $("printArea").innerHTML = h;
+        const tituloAntigo = document.title;
+        document.title = nArq();
+        setTimeout(() => {
+          window.print();
+          document.title = tituloAntigo;
+        }, 150);
+      }
+      $("btnCsv").onclick = exportarCsv;
+      $("btnPdf").onclick = exportarPdf;
+
+      /* ================= MODAIS ================= */
+      function abrir(id) {
+        $(id).classList.remove("hide");
+      }
+
+      function fechar(id) {
+        $(id).classList.add("hide");
+      }
+      document.querySelectorAll("[data-fechar]").forEach(b => b.onclick = () => fechar(b.dataset.fechar));
+      document.querySelectorAll(".modalFundo").forEach(m => m.addEventListener("click", e => {
+        if (e.target === m) fechar(m.id);
+      }));
+
+      /* Lançar diária */
+      function somaApps() {
+        $("totalApps").textContent = brl(APPS.reduce((t, a) => t + num($(a.input).value), 0));
+      }
+      document.querySelectorAll(".iApp").forEach(i => i.oninput = somaApps);
+
+      function atualizaTotalH() {
+        const d = {
+          inicio: $("iInicio").value,
+          fim: $("iFim").value,
+          pausa: $("iPausa").value
+        };
+        $("iTotalH").value = d.inicio ? fH(horasDo(d, diaSel)) + (d.fim ? "" : (diaSel === hojeK() ? " até agora" : "")) : "—";
+      }
+      ["iInicio", "iFim", "iPausa"].forEach(id => $(id).oninput = atualizaTotalH);
+      document.querySelectorAll("[data-agora]").forEach(b => b.onclick = () => {
+        $(b.dataset.agora).value = horaAgora();
+        atualizaTotalH();
+      });
+      $("iKm").oninput = () => {
+        const el = $("iKm");
+        el.value = el.value.replace(/[^\d.,]/g, "");
+        const v = kmNum(el.value);
+        $("previaKm").textContent = el.value ? `= ${kmF(v)} rodados neste dia` : "";
+      };
+
+      $("btnLancar").onclick = () => {
+        const reg = dias[diaSel] && !dias[diaSel].folga ? dias[diaSel] : {};
+        const novo = !dias[diaSel] || dias[diaSel].folga;
+        const apps = appsDo(reg.bruto != null || reg.apps ? reg : null);
+        const dt = deChave(diaSel);
+        $("modalDiaTitulo").textContent = "Diária de " + SEMANA_L[dt.getDay()] + ", " + dataBR(diaSel);
+        $("iInicio").value = reg.inicio || (novo && diaSel === hojeK() ? horaAgora() : "");
+        $("iFim").value = reg.fim || "";
+        $("iPausa").value = reg.pausa || "";
+        APPS.forEach(a => $(a.input).value = apps[a.id] || "");
+        $("iComb").value = reg.combustivel || "";
+        $("iAlim").value = reg.alimentacao || "";
+        $("iOutras").value = reg.outras || "";
+        $("iKm").value = reg.km ? String(reg.km) : "";
+        $("iKm").oninput();
+        $("iCorridas").value = reg.corridas || "";
+        $("iFinal").checked = !!reg.finalizada;
+        $("btnApagarDia").classList.toggle("hide", !dias[diaSel]);
+        somaApps();
+        atualizaTotalH();
+        abrir("modalDia");
+      };
+
+      async function salvarDia(extra = {}) {
+        const antigo = dias[diaSel] || {};
+        const apps = {};
+        APPS.forEach(a => apps[a.id] = num($(a.input).value));
+        const dado = {
+          apps,
+          bruto: APPS.reduce((t, a) => t + apps[a.id], 0),
+          combustivel: num($("iComb").value),
+          alimentacao: num($("iAlim").value),
+          outras: num($("iOutras").value),
+          km: kmNum($("iKm").value),
+          corridas: num($("iCorridas").value),
+          inicio: $("iInicio").value || "",
+          fim: $("iFim").value || "",
+          pausa: num($("iPausa").value),
+          finalizada: $("iFinal").checked,
+          folga: false,
+          fixo: (antigo.fixo != null && !antigo.folga) ? antigo.fixo : Math.round(rateioDia() * 100) / 100,
+          criadoEmLocal: antigo.criadoEmLocal || carimbo(),
+          atualizadoEm: firebase.database.ServerValue.TIMESTAMP,
+          atualizadoEmLocal: carimbo(),
+          fuso: TZ,
+          ...extra
+        };
+        dado.horas = Math.round(horasDo(dado, diaSel) * 100) / 100;
+        await db.ref("motoristas/" + user.uid + "/dias/" + diaSel).set(dado);
+      }
+      $("btnSalvarDia").onclick = async () => {
+        try {
+          await salvarDia();
+          fechar("modalDia");
+          toast("Diária salva");
+        } catch (err) {
+          toast("Erro ao salvar: " + err.message);
+        }
+      };
+
+      $("btnEncerrar").onclick = async () => {
+        const reg = dias[diaSel];
+        if (!reg) return;
+        const fim = horaAgora();
+        const upd = {
+          fim,
+          finalizada: true,
+          atualizadoEm: firebase.database.ServerValue.TIMESTAMP,
+          atualizadoEmLocal: carimbo()
+        };
+        upd.horas = Math.round(horasDo({
+          ...reg,
+          fim
+        }, diaSel) * 100) / 100;
+        await db.ref("motoristas/" + user.uid + "/dias/" + diaSel).update(upd);
+        toast("Diária encerrada às " + fim);
+      };
+
+      $("btnApagarDia").onclick = async () => {
+        if (!confirm("Apagar o lançamento deste dia?")) return;
+        await db.ref("motoristas/" + user.uid + "/dias/" + diaSel).remove();
+        fechar("modalDia");
+        toast("Lançamento apagado");
+      };
+
+      /* Folga */
+      $("btnFolga").onclick = async () => {
+        const reg = dias[diaSel];
+        const ref = db.ref("motoristas/" + user.uid + "/dias/" + diaSel);
+        if (reg && reg.folga) {
+          await ref.remove();
+          toast("Folga removida");
+          return;
+        }
+        if (reg && !confirm("Este dia já tem lançamento. Marcar como folga vai apagar os valores. Continuar?")) return;
+        await ref.set({
+          folga: true,
+          atualizadoEm: firebase.database.ServerValue.TIMESTAMP,
+          atualizadoEmLocal: carimbo(),
+          fuso: TZ
+        });
+        toast("Dia marcado como folga");
+      };
+
+      /* Menu */
+      $("btnMenu").onclick = () => abrir("modalMenu");
+      $("mSair").onclick = () => {
+        fechar("modalMenu");
+        irPara("inicio");
+        auth.signOut();
+      };
+      $("mHoje").onclick = () => {
+        diaSel = hojeK();
+        mesVisto = deChave(diaSel);
+        mesVisto.setDate(1);
+        fechar("modalMenu");
+        irPara("inicio");
+      };
+      $("mCustos").onclick = () => {
+        fechar("modalMenu");
+        abrirCustos();
+      };
+      $("mManut").onclick = () => {
+        fechar("modalMenu");
+        abrirManut();
+      };
+      $("mRel").onclick = () => {
+        fechar("modalMenu");
+        irPara("rel");
+      };
+      $("mIA").onclick = () => {
+        fechar("modalMenu");
+        irPara("ia");
+      };
+      $("mCsv").onclick = () => {
+        fechar("modalMenu");
+        exportarCsv();
+      };
+      $("mPdf").onclick = () => {
+        fechar("modalMenu");
+        exportarPdf();
+      };
+
+      /* Custos fixos */
+      let custosTemp = [];
+
+      function abrirCustos() {
+        custosTemp = config.custos.length ? config.custos.map(c => ({
+          ...c
+        })) : [{
+          nome: "Financiamento / aluguel do carro",
+          valor: ""
+        }, {
+          nome: "Seguro",
+          valor: ""
+        }];
+        $("iDiasMes").value = config.diasMes;
+        desenharCustos();
+        abrir("modalCustos");
+      }
+
+      function desenharCustos() {
+        const l = $("listaCustos");
+        l.innerHTML = "";
+        custosTemp.forEach((c, i) => {
+          const row = document.createElement("div");
+          row.className = "custoItem";
+          row.innerHTML = `<input placeholder="Descrição" value="${esc(c.nome)}">
+                     <input type="number" inputmode="decimal" step="0.01" placeholder="R$/mês" value="${esc(c.valor)}">
+                     <button>${ic("x")}</button>`;
+          const [iN, iV, bX] = row.children;
+          iN.oninput = () => c.nome = iN.value;
+          iV.oninput = () => {
+            c.valor = iV.value;
+            previa();
+          };
+          bX.onclick = () => {
+            custosTemp.splice(i, 1);
+            desenharCustos();
+          };
+          l.appendChild(row);
+        });
+        previa();
+      }
+
+      function previa() {
+        const tot = custosTemp.reduce((t, c) => t + num(c.valor), 0);
+        const dm = Math.max(1, num($("iDiasMes").value) || 26);
+        $("previaRateio").textContent = `Total mensal: ${brl(tot)} → rateio de ${brl(tot/dm)} por dia trabalhado.`;
+      }
+      $("iDiasMes").oninput = previa;
+      $("btnAddCusto").onclick = () => {
+        custosTemp.push({
+          nome: "",
+          valor: ""
+        });
+        desenharCustos();
+      };
+      $("btnSalvarCustos").onclick = async () => {
+        const custos = custosTemp.filter(c => c.nome || num(c.valor)).map(c => ({
+          nome: c.nome || "Custo",
+          valor: num(c.valor)
+        }));
+        const diasMes = Math.min(31, Math.max(1, Math.round(num($("iDiasMes").value) || 26)));
+        await db.ref("motoristas/" + user.uid + "/config").update({
+          custos,
+          diasMes
+        });
+        fechar("modalCustos");
+        toast("Custos salvos");
+      };
+
+      /* Manutenção */
+      let manutTemp = [];
+
+      function abrirManut() {
+        manutTemp = config.manut.map(m => ({
+          ...m
+        }));
+        desenharManut();
+        abrir("modalManut");
+      }
+
+      function desenharManut() {
+        const l = $("listaManut");
+        l.innerHTML = "";
+        manutTemp.forEach((m, i) => {
+          const s = statusManut(m);
+          const el = document.createElement("div");
+          el.className = "manItem";
+          el.innerHTML = `
+      <input class="nome" value="${esc(m.nome)}" placeholder="Item (ex.: óleo do motor)">
+      <div class="lin">
+        <div><small class="lb">Trocar a cada (km)</small><input class="mInt" type="text" inputmode="numeric" value="${m.intervalo?Math.round(m.intervalo).toLocaleString("pt-BR"):""}"></div>
+        <div><small class="lb">Avisar quando faltar (km)</small><input class="mAv" type="text" inputmode="numeric" value="${Math.round(num(m.aviso)).toLocaleString("pt-BR")}"></div>
+      </div>
+      <div class="lin">
+        <div><small class="lb">Data da última troca</small><input class="mData" type="date" value="${m.dataTroca||""}" max="${hojeK()}"></div>
+        <div><small class="lb">Km já rodados antes dessa data*</small><input class="mAntes" type="text" inputmode="numeric" value="${num(m.kmAntes)?Math.round(m.kmAntes).toLocaleString("pt-BR"):""}" placeholder="0"></div>
+      </div>
+      ${htmlBarra(m, s)}
+      <div class="rod">
+        <button class="bFeito">${ic("check","sm")} Troca feita hoje</button>
+        <button class="bDel">${ic("trash","sm")}</button>
+      </div>`;
+          el.querySelector(".nome").oninput = e => m.nome = e.target.value;
+          el.querySelector(".mInt").onchange = e => {
+            m.intervalo = kmNum(e.target.value);
+            desenharManut();
+          };
+          el.querySelector(".mAv").onchange = e => {
+            m.aviso = kmNum(e.target.value);
+            desenharManut();
+          };
+          el.querySelector(".mData").onchange = e => {
+            m.dataTroca = e.target.value;
+            desenharManut();
+          };
+          el.querySelector(".mAntes").onchange = e => {
+            m.kmAntes = kmNum(e.target.value);
+            desenharManut();
+          };
+          el.querySelector(".bFeito").onclick = () => {
+            m.dataTroca = hojeK();
+            m.kmAntes = 0;
+            desenharManut();
+            toast(m.nome + ": troca registrada hoje");
+          };
+          el.querySelector(".bDel").onclick = () => {
+            manutTemp.splice(i, 1);
+            desenharManut();
+          };
+          l.appendChild(el);
+        });
+        l.insertAdjacentHTML("beforeend", `<p class="info">* Use só se a troca foi feita antes de você começar a lançar os km no app. Ex.: trocou dia 01, mas só começou a usar o app dia 10 e já tinha rodado 800 km → coloque a data 10 e 800 km.</p>`);
+      }
+      $("btnAddManut").onclick = () => {
+        manutTemp.push({
+          nome: "",
+          intervalo: 10000,
+          aviso: 1000,
+          dataTroca: "",
+          kmAntes: 0
+        });
+        desenharManut();
+      };
+      async function pedirNotificacao() {
+        if (!("Notification" in window)) {
+          toast("Este navegador não suporta notificações");
+          return false;
+        }
+        if (Notification.permission === "granted") return true;
+        if (Notification.permission === "denied") {
+          toast("Notificações bloqueadas nas configurações do navegador");
+          return false;
+        }
+        return (await Notification.requestPermission()) === "granted";
+      }
+      $("btnNotif").onclick = async () => {
+        if (await pedirNotificacao()) {
+          toast("Avisos ativados");
+          renderManutencao();
+        }
+      };
+      $("btnSalvarManut").onclick = async () => {
+        const manut = manutTemp.filter(m => m.nome).map(m => ({
+          nome: m.nome,
+          intervalo: num(m.intervalo),
+          aviso: num(m.aviso),
+          dataTroca: m.dataTroca || "",
+          kmAntes: num(m.kmAntes)
+        }));
+        await db.ref("motoristas/" + user.uid + "/config").update({
+          manut
+        });
+        fechar("modalManut");
+        toast("Manutenção salva");
+        if ("Notification" in window && Notification.permission === "default") pedirNotificacao();
+      };
+      $("btnManHome").onclick = abrirManut;
+
+      /* ================= ASSISTENTE (IA) ================= */
+      const SISTEMA_IA = `Você é o assistente do app Corrida Lucro, um consultor financeiro para motoristas de aplicativo (Uber, 99, InDrive) em Recife/PE.
+Regras:
+- Responda em português do Brasil, de forma direta, profissional e prática. Não use emojis.
+- Baseie-se SOMENTE nos dados do CONTEXTO. Nunca invente números. Se faltar dado (ex.: km ou horário não lançados), diga exatamente o que o motorista precisa lançar.
+- Valores em reais no formato brasileiro (R$ 1.234,56). Datas no formato dd/mm.
+- Analise: lucro real (já descontando custo fixo rateado), ganho por hora, ganho por km, custo de combustível por km e % do bruto, alimentação, comparação entre apps e entre dias da semana, horas trabalhadas, folgas, tendência entre meses e manutenção do carro.
+- Termine com ações concretas e numeradas (ex.: "rodar mais às sextas", "meta de R$ X por dia para cobrir os custos").
+- Use títulos curtos com ### e listas com "- " quando ajudar. Seja objetivo.`;
+
+      let historico = [];
+
+      function contextoIA() {
+        const ano = mesVisto.getFullYear(),
+          mes = mesVisto.getMonth();
+        const r = resumoMes(ano, mes);
+        const red = v => Math.round(v * 100) / 100;
+        const meses = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(ano, mes - i, 1),
+            x = resumoMes(d.getFullYear(), d.getMonth());
+          meses.push({
+            mes: MESES_C[d.getMonth()] + "/" + d.getFullYear(),
+            bruto: red(x.bruto),
+            lucro: red(x.lucro),
+            diasTrabalhados: x.trab,
+            folgas: x.folgas,
+            horas: red(x.horas),
+            km: red(x.km)
+          });
+        }
+        const {
+          soma,
+          qtd,
+          horas
+        } = estatSemana();
+        const semana = [1, 2, 3, 4, 5, 6, 0].map(w => ({
+          dia: SEMANA_L[w],
+          dias: qtd[w],
+          lucroMedio: qtd[w] ? red(soma[w] / qtd[w]) : null,
+          horasMedias: qtd[w] ? red(horas[w] / qtd[w]) : null
+        }));
+        const lancamentos = diasDoMes(ano, mes).filter(x => x.reg).map(({
+          k,
+          reg
+        }) => {
+          if (reg.folga) return {
+            data: dataBR(k).slice(0, 5),
+            folga: true
+          };
+          const c = calc(reg, k);
+          return {
+            data: dataBR(k).slice(0, 5),
+            dia: SEMANA[deChave(k).getDay()],
+            inicio: reg.inicio || null,
+            fim: reg.fim || null,
+            horas: red(c.horas),
+            uber: c.apps.uber,
+            n99: c.apps.n99,
+            indrive: c.apps.indrive,
+            particular: c.apps.part,
+            bruto: red(c.bruto),
+            combustivel: c.comb,
+            alimentacao: c.alim,
+            outras: c.outras,
+            custoFixoDia: red(c.fixo),
+            lucro: red(c.lucro),
+            km: c.km,
+            corridas: c.corridas,
+            status: reg.finalizada ? "finalizada" : "em andamento"
+          };
+        });
+        return JSON.stringify({
+          agoraRecife: dataHoraBR(),
+          motorista: user.displayName || user.email,
+          mesAnalisado: MESES[mes] + " de " + ano,
+          resumoDoMes: {
+            bruto: red(r.bruto),
+            lucroFinal: red(r.lucro),
+            combustivel: red(r.comb),
+            alimentacao: red(r.alim),
+            outrasDespesas: red(r.outras),
+            custoFixoRateado: red(r.fixo),
+            diasTrabalhados: r.trab,
+            folgas: r.folgas,
+            horas: red(r.horas),
+            km: red(r.km),
+            corridas: r.corridas,
+            ganhoBrutoPorHora: r.horas ? red(r.bruto / r.horas) : null,
+            lucroPorHora: r.horas ? red(r.lucro / r.horas) : null,
+            ganhoBrutoPorKm: r.km ? red(r.bruto / r.km) : null,
+            combustivelPorKm: r.km ? red(r.comb / r.km) : null,
+            combustivelPctDoBruto: r.bruto ? red(r.comb / r.bruto * 100) : null
+          },
+          porApp: APPS.map(a => ({
+            app: a.nome,
+            total: red(r.apps[a.id]),
+            diasUsados: r.diasApp[a.id],
+            mediaPorDia: r.diasApp[a.id] ? red(r.apps[a.id] / r.diasApp[a.id]) : null
+          })),
+          custosFixos: {
+            itens: config.custos,
+            totalMensal: red(custoFixoMensal()),
+            diasDeTrabalhoPlanejados: config.diasMes,
+            rateioPorDia: red(rateioDia())
+          },
+          diaDaSemanaHistorico: semana,
+          ultimos6Meses: meses,
+          manutencao: config.manut.map(m => {
+            const s = statusManut(m);
+            return s.configurado ?
+              {
+                item: m.nome,
+                trocaACada: m.intervalo,
+                ultimaTroca: dataBR(m.dataTroca),
+                rodadosDesdeTroca: Math.round(s.rodados),
+                faltam: Math.round(s.falta),
+                situacao: s.nivel
+              } :
+              {
+                item: m.nome,
+                situacao: "não configurado"
+              };
+          }),
+          lancamentosDoMes: lancamentos
+        });
+      }
+
+      /* ---- seleção de modelo ---- */
+      let modelosDisponiveis = [];
+      let modeloEscolhido = lsGet("cl-modelo-ia") || IA_MODELOS[0];
+      let modelosCarregados = false;
+
+      function versaoModelo(id) { // "gemini-3.8-flash" -> 3.8
+        const m = id.match(/gemini-(\d+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1]) : 0;
+      }
+
+      function pesoTipo(id) {
+        return /pro/.test(id) ? 0 : /flash-lite/.test(id) ? 2 : /flash/.test(id) ? 1 : 3;
+      }
+
+      function nomeAmigavel(id, display) {
+        let n = display || id;
+        const extras = [];
+        if (/preview|exp/.test(id)) extras.push("prévia");
+        if (/pro/.test(id)) extras.push("mais inteligente, mais lento");
+        else if (/flash-lite/.test(id)) extras.push("mais econômico");
+        else if (/flash/.test(id)) extras.push("rápido");
+        return n + (extras.length ? " — " + extras.join(", ") : "");
+      }
+
+      async function carregarModelos(forcar = false) {
+        if (modelosCarregados && !forcar) return;
+        const sel = $("selModelo");
+        sel.innerHTML = "<option>Carregando modelos…</option>";
+        $("infoModelo").textContent = "";
+        let lista = [];
+        try {
+          let token = "",
+            paginas = 0;
+          do {
+            const url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" + (token ? "&pageToken=" + token : "");
+            const resp = await fetch(url, {
+              headers: {
+                "x-goog-api-key": IA_KEY
+              }
+            });
+            const j = await resp.json();
+            if (!resp.ok) throw new Error((j.error && j.error.message) || "HTTP " + resp.status);
+            (j.models || []).forEach(m => {
+              const id = (m.name || "").replace(/^models\//, "");
+              const metodos = m.supportedGenerationMethods || [];
+              if (!id.startsWith("gemini")) return;
+              if (!metodos.includes("generateContent")) return;
+              if (/embedding|tts|image|audio|live|native|robotics|computer-use/.test(id)) return;
+              lista.push({
+                id,
+                nome: nomeAmigavel(id, m.displayName)
+              });
+            });
+            token = j.nextPageToken || "";
+            paginas++;
+          } while (token && paginas < 5);
+          $("infoModelo").textContent = lista.length + " modelos disponíveis para a sua chave.";
+        } catch (e) {
+          lista = IA_MODELOS.map(id => ({
+            id,
+            nome: nomeAmigavel(id)
+          }));
+          $("infoModelo").textContent = "Não consegui buscar a lista no Google (" + e.message + "). Mostrando os modelos padrão.";
+        }
+        lista.sort((a, b) => versaoModelo(b.id) - versaoModelo(a.id) || pesoTipo(a.id) - pesoTipo(b.id) || a.id.localeCompare(b.id));
+        if (modeloEscolhido && !lista.some(m => m.id === modeloEscolhido)) lista.unshift({
+          id: modeloEscolhido,
+          nome: modeloEscolhido + " (escolhido antes)"
+        });
+        modelosDisponiveis = lista;
+        sel.innerHTML = lista.map(m => `<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join("");
+        sel.value = modeloEscolhido;
+        modelosCarregados = true;
+      }
+
+      function escolherModelo(id, salvar = true) {
+        modeloEscolhido = id;
+        lsSet("cl-modelo-ia", id);
+        if ($("selModelo").value !== id && [...$("selModelo").options].some(o => o.value === id)) $("selModelo").value = id;
+        if (salvar && user) db.ref("motoristas/" + user.uid + "/config/iaModelo").set(id).catch(() => {});
+      }
+      $("selModelo").onchange = e => {
+        escolherModelo(e.target.value);
+        toast("Modelo: " + e.target.value);
+      };
+      $("btnRecarregarModelos").onclick = () => carregarModelos(true);
+
+      async function chamarIA(contents) {
+        const body = {
+          systemInstruction: {
+            parts: [{
+              text: SISTEMA_IA
+            }]
+          },
+          contents,
+          generationConfig: {
+            maxOutputTokens: 4096,
+            thinkingConfig: {
+              thinkingLevel: "low"
+            }
+          }
+        };
+        // primeiro o modelo escolhido; se falhar, os padrões
+        const ordem = [modeloEscolhido, ...IA_MODELOS.filter(m => m !== modeloEscolhido)];
+        const urls = [];
+        ordem.forEach(m => {
+          urls.push({
+            m,
+            url: `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
+            headers: {
+              "x-goog-api-key": IA_KEY
+            }
+          });
+          urls.push({
+            m,
+            url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${m}:generateContent?key=${IA_KEY}`,
+            headers: {}
+          });
+        });
+        let ultimoErro = "";
+        for (const {
+            m,
+            url,
+            headers
+          }
+          of urls) {
+          try {
+            // modelos fora da linha 3 não aceitam thinkingLevel
+            const b = versaoModelo(m) >= 3 ? body : {
+              ...body,
+              generationConfig: {
+                maxOutputTokens: 4096
+              }
+            };
+            const resp = await fetch(url, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                ...headers
+              },
+              body: JSON.stringify(b)
+            });
+            const j = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              ultimoErro = m + ": " + ((j.error && j.error.message) || ("HTTP " + resp.status));
+              continue;
+            }
+            const txt = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+            if (txt) {
+              if (m !== modeloEscolhido) toast("O modelo escolhido falhou. Respondido com " + m);
+              return txt;
+            }
+            ultimoErro = "Resposta vazia da IA.";
+          } catch (e) {
+            ultimoErro = e.message;
+          }
+        }
+        throw new Error(ultimoErro);
+      }
+
+      function mdHtml(t) {
+        const linhas = esc(t).split("\n");
+        let out = "",
+          emLista = false;
+        const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+        linhas.forEach(l => {
+          const li = l.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+          if (li) {
+            if (!emLista) {
+              out += "<ul>";
+              emLista = true;
+            }
+            out += "<li>" + inline(li[1]) + "</li>";
+            return;
+          }
+          if (emLista) {
+            out += "</ul>";
+            emLista = false;
+          }
+          const h = l.match(/^#{1,4}\s+(.*)/);
+          if (h) out += "<h4>" + inline(h[1]) + "</h4>";
+          else if (l.trim()) out += "<p>" + inline(l) + "</p>";
+        });
+        if (emLista) out += "</ul>";
+        return out;
+      }
+
+      function bolha(tipo, html) {
+        const b = document.createElement("div");
+        b.className = "bolha " + tipo;
+        b.innerHTML = html;
+        $("chat").appendChild(b);
+        window.scrollTo(0, document.body.scrollHeight);
+        return b;
+      }
+
+      let iaOcupada = false;
+      async function perguntar(texto, mostrar = texto) {
+        if (iaOcupada || !texto.trim()) return;
+        iaOcupada = true;
+        bolha("eu", esc(mostrar));
+        historico.push({
+          role: "user",
+          parts: [{
+            text: texto
+          }]
+        });
+        const dig = document.createElement("div");
+        dig.className = "digitando";
+        dig.textContent = "Analisando seus dados…";
+        $("chat").appendChild(dig);
+        window.scrollTo(0, document.body.scrollHeight);
+        try {
+          const contents = [{
+              role: "user",
+              parts: [{
+                text: "CONTEXTO (dados atuais do sistema, em JSON):\n" + contextoIA()
+              }]
+            },
+            {
+              role: "model",
+              parts: [{
+                text: "Dados recebidos. Pode perguntar."
+              }]
+            },
+            ...historico.slice(-12)
+          ];
+          const resp = await chamarIA(contents);
+          historico.push({
+            role: "model",
+            parts: [{
+              text: resp
+            }]
+          });
+          dig.remove();
+          bolha("ia", mdHtml(resp));
+          return resp;
+        } catch (e) {
+          historico.pop();
+          dig.remove();
+          bolha("ia erro", "Não consegui falar com a IA: " + esc(e.message));
+        } finally {
+          iaOcupada = false;
+        }
+      }
+
+      $("formChat").onsubmit = e => {
+        e.preventDefault();
+        const t = $("inChat").value;
+        $("inChat").value = "";
+        perguntar(t);
+      };
+      $("chips").querySelectorAll("button").forEach(b => b.onclick = () => perguntar(b.textContent));
+      $("btnLimparChat").onclick = () => {
+        historico = [];
+        $("chat").innerHTML = "";
+      };
+      $("btnAnalise").onclick = async () => {
+        const mesTxt = MESES[mesVisto.getMonth()] + " de " + mesVisto.getFullYear();
+        const resp = await perguntar(
+          `Faça uma análise completa de ${mesTxt}: resumo dos números, o que foi bem, o que precisa melhorar, comparação entre os apps e entre os dias da semana, ganho por hora e por km, peso do combustível, situação da manutenção e 3 a 5 ações práticas para o próximo período, incluindo uma meta diária de faturamento.`,
+          "Gerar análise de " + mesTxt);
+        if (resp && user) {
+          db.ref("motoristas/" + user.uid + "/ia/analises/" + chave(mesVisto).slice(0, 7)).set({
+            texto: resp,
+            geradoEm: firebase.database.ServerValue.TIMESTAMP,
+            geradoEmLocal: carimbo()
+          }).catch(() => {});
+        }
+      };
+    </script>
+
+  </body>
+
+</html>
